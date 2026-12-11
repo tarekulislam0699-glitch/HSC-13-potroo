@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSC ১৩ পত্র — 3D (স্থায়ী লক)</title>
+<style>
+*{box-sizing:border-box}
+html,body{
+  margin:0;padding:0;
+  background:radial-gradient(circle at top,#dbeafe 0%,#e2e8f0 55%,#cbd5e1 100%);
+  color:#0f172a;font-family:sans-serif;font-size:15px;min-height:100vh;
+}
+body{padding:10px}
+.wrap{max-width:900px;margin:0 auto}
+
+.box{
+  background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);
+  padding:14px;border-radius:16px;margin-bottom:12px;
+  border:1px solid #cbd5e1;
+  box-shadow:0 10px 22px -6px rgba(15,23,42,0.18),0 4px 0 #cbd5e1,inset 0 1px 0 #ffffff;
+}
+.hidden{display:none !important}
+
+.top-summary-row{display:flex;align-items:center;gap:12px}
+.circle{
+  width:116px;height:116px;min-width:116px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 22px rgba(15,23,42,0.24),inset 0 2px 6px rgba(255,255,255,0.8);
+}
+.c-in{
+  width:88px;height:88px;border-radius:50%;
+  background:linear-gradient(135deg,#2563eb 0%,#9333ea 55%,#e11d48 100%);
+  color:#ffffff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-weight:900;line-height:1.15;padding:4px;
+  box-shadow:0 4px 12px rgba(147,51,234,0.4),inset 0 2px 5px rgba(255,255,255,0.5);
+  border:2px solid rgba(255,255,255,0.8);
+}
+.c-pct{font-size:18px;font-weight:900;color:#fef08a;text-shadow:0 1px 4px rgba(0,0,0,0.45)}
+.c-stat{font-size:9px;color:#ffffff;margin-top:2px}
+
+.top-h1-panel{
+  flex:1;min-width:0;
+  background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 55%,#6d28d9 100%);
+  color:#ffffff;border-radius:16px;padding:12px 14px;border:2px solid #93c5fd;
+  box-shadow:0 10px 20px rgba(15,23,42,0.3),0 5px 0 #020617,inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.top-h1-main{margin:0;font-size:clamp(22px,5.4vw,38px);line-height:1.15;font-weight:900;color:#fef08a;word-break:break-word}
+.top-h1-sub{margin:6px 0 0 0;font-size:clamp(18px,4.4vw,30px);line-height:1.18;font-weight:900;color:#86efac}
+
+.timer-box{
+  background:linear-gradient(180deg,#1e293b 0%,#0f172a 100%);
+  color:#f8fafc;border-radius:16px;padding:14px;margin-bottom:12px;border:1px solid #334155;
+  box-shadow:0 14px 26px -6px rgba(15,23,42,0.45),0 5px 0 #020617,inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.timer-screen{
+  background:linear-gradient(180deg,#334155 0%,#1e293b 100%);
+  border-radius:12px;padding:12px;margin:10px 0;text-align:center;
+  box-shadow:inset 0 3px 10px rgba(0,0,0,0.45);
+}
+.sub-badge{
+  display:inline-block;background:linear-gradient(180deg,#3b82f6 0%,#1d4ed8 100%);
+  color:#ffffff;font-weight:bold;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:6px;
+}
+.big-digits{font-family:monospace;font-size:28px;font-weight:900;color:#86efac}
+.row-4{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px}
+.row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+@media(min-width:600px){.row-4{grid-template-columns:repeat(4,1fr)}}
+.timer-box label{font-size:12px;color:#e2e8f0;display:block}
+.timer-box input,.timer-box select{background:#ffffff;color:#0f172a;margin:3px 0 6px}
+.alarm-bar{
+  margin-top:8px;padding:8px;border-radius:10px;
+  background:linear-gradient(180deg,#ef4444 0%,#b91c1c 100%);
+  color:#ffffff;font-weight:bold;text-align:center;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.card{
+  border:1px solid #cbd5e1;border-radius:14px;padding:12px;
+  background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);margin-top:10px;
+  box-shadow:0 6px 14px -4px rgba(15,23,42,0.14),0 3px 0 #cbd5e1;
+}
+.grid .card{margin-top:0}
+.active-sub-card{border:2px solid #2563eb;background:linear-gradient(180deg,#eff6ff 0%,#dbeafe 100%)}
+.ring-sub-card{border:2px solid #dc2626;background:linear-gradient(180deg,#fef2f2 0%,#fee2e2 100%)}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab{
+  flex:1;min-width:85px;padding:10px 8px;border:0;border-radius:12px;font-weight:bold;cursor:pointer;
+  background:linear-gradient(180deg,#e2e8f0 0%,#cbd5e1 100%);color:#0f172a;font-size:13px;
+  box-shadow:0 4px 0 #94a3b8;
+}
+.tab.on{background:linear-gradient(180deg,#3b82f6 0%,#1d4ed8 100%);color:#ffffff;box-shadow:0 4px 0 #1e3a8a}
+.tab.mt-tab.on{background:linear-gradient(180deg,#f43f5e 0%,#be123c 100%);color:#ffffff;box-shadow:0 4px 0 #881337}
+.tab.rev-tab.on{background:linear-gradient(180deg,#10b981 0%,#047857 100%);color:#ffffff;box-shadow:0 4px 0 #064e3b}
+
+input,textarea,select{
+  width:100%;padding:9px 10px;margin:4px 0 8px;border:1px solid #94a3b8;border-radius:10px;
+  background:#ffffff;font-size:15px;line-height:1.45;color:#0f172a;font-family:inherit;
+}
+textarea{min-height:64px;resize:vertical}
+
+.btn{
+  border:0;border-radius:10px;padding:8px 12px;color:#ffffff;font-weight:bold;cursor:pointer;
+  background:linear-gradient(180deg,#3b82f6 0%,#2563eb 100%);
+  display:inline-block;font-size:13px;box-shadow:0 3px 0 #1e40af;
+}
+.g{background:linear-gradient(180deg,#22c55e 0%,#16a34a 100%);box-shadow:0 3px 0 #15803d}
+.p{background:linear-gradient(180deg,#8b5cf6 0%,#7c3aed 100%);box-shadow:0 3px 0 #5b21b6}
+.r{background:linear-gradient(180deg,#ef4444 0%,#dc2626 100%);box-shadow:0 3px 0 #991b1b}
+.o{background:linear-gradient(180deg,#f59e0b 0%,#d97706 100%);box-shadow:0 3px 0 #92400e}
+.t{background:linear-gradient(180deg,#14b8a6 0%,#0f766e 100%);box-shadow:0 3px 0 #115e59}
+.pk{background:linear-gradient(180deg,#fb7185 0%,#e11d48 100%);box-shadow:0 3px 0 #9f1239}
+.dk{background:linear-gradient(180deg,#475569 0%,#1e293b 100%);box-shadow:0 3px 0 #0f172a}
+
+.hide-hub-box{
+  margin-top:10px;padding:10px;border-radius:12px;
+  background:linear-gradient(180deg,#f1f5f9 0%,#e2e8f0 100%);
+  border:1.5px solid #64748b;
+}
+.hide-hub-chips{
+  display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;
+}
+
+.ss-btn{
+  display:block;width:100%;padding:10px;margin:6px 0 8px;
+  border:2px dashed #0f766e;border-radius:10px;
+  background:linear-gradient(180deg,#f0fdfa 0%,#ccfbf1 100%);
+  color:#0f766e;font-weight:bold;text-align:center;cursor:pointer;font-size:13px;
+}
+.ss-btn.cq{border-color:#7c3aed;background:linear-gradient(180deg,#faf5ff 0%,#f3e8ff 100%);color:#5b21b6}
+.ss-btn.mt{border-color:#e11d48;background:linear-gradient(180deg,#fff1f2 0%,#ffe4e6 100%);color:#be123c}
+.ss-btn.sub-qa{border-color:#0284c7;background:linear-gradient(180deg,#f0f9ff 0%,#e0f2fe 100%);color:#0369a1}
+.ss-btn.rev{border-color:#059669;background:linear-gradient(180deg,#ecfdf5 0%,#d1fae5 100%);color:#065f46}
+
+.live-ss-note{
+  font-size:12px;font-weight:bold;color:#0369a1;margin:4px 0 6px;min-height:16px;
+}
+
+.opt{width:100%;text-align:left;padding:9px;margin-top:6px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;font-weight:bold;cursor:pointer;color:#0f172a}
+.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}
+.no{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.ans-grp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.ans-btn{padding:7px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-weight:bold;cursor:pointer;color:#0f172a}
+.ans-btn.sel{background:linear-gradient(180deg,#14b8a6 0%,#0f766e 100%);color:#ffffff;border-color:#0f766e}
+.cq-ans{margin-top:8px;padding:8px;border-radius:10px;background:#f8fafc;border:1px dashed #7c3aed;color:#0f172a}
+.pinned-box{border:1.5px solid #0f766e;background:#f0fdfa;border-radius:12px;padding:10px;margin-top:8px}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bulk-row,.backup-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.bulk-num{width:70px;margin:0}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:bold;color:#ffffff;margin-right:6px}
+.b-mcq{background:#0f766e}.b-cq{background:#7c3aed}.b-sub{background:#0369a1}.b-rev{background:#059669}
+.lock-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:bold;background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
+
+.qa-stack-block{
+  border:1px solid #cbd5e1;border-radius:12px;padding:10px;margin-top:10px;
+  background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);text-align:center;
+}
+.qa-sub-ans-box{margin-top:10px;padding-top:10px;border-top:2px dashed #7dd3fc}
+
+.mcq-list-wrap.grid30{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:700px){.mcq-list-wrap.grid30{grid-template-columns:repeat(3,1fr)}}
+.mcq-list-wrap.grid30 .card{margin-top:0;padding:8px}
+.mt-hero{background:linear-gradient(180deg,#fff1f2 0%,#ffe4e6 100%);border:1.5px solid #e11d48;border-radius:14px;padding:12px;margin-bottom:10px}
+.mt-timer-panel{background:linear-gradient(180deg,#1e293b 0%,#0f172a 100%);color:#ffffff;border-radius:14px;padding:12px;margin-bottom:10px;border:1.5px solid #fb7185}
+.mt-clock-digits{font-family:monospace;font-size:28px;font-weight:900;color:#fde047;text-align:center;padding:8px;background:#090d16;border-radius:10px;margin:8px 0}
+.mt-opts-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+@media(min-width:560px){.mt-opts-grid{grid-template-columns:repeat(2,1fr)}}
+.mt-opt-btn{width:100%;text-align:left;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;font-weight:bold;font-size:13px;cursor:pointer;color:#0f172a}
+.mt-opt-btn.sel{background:#0f766e;color:#ffffff;border-color:#0f766e}
+.mt-score-board{background:#1e293b;color:#ffffff;border-radius:14px;padding:12px;margin-top:10px;border:1.5px solid #f43f5e}
+#safeErrBox{margin-bottom:8px;padding:8px;border-radius:8px;background:#fee2e2;color:#7f1d1d;font-size:12px;font-weight:bold}
+
+.crop-modal{position:fixed;inset:0;background:rgba(15,23,42,0.92);z-index:9999;display:flex;flex-direction:column;padding:10px;color:#fff}
+.crop-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #334155}
+.crop-stage-wrap{flex:1;position:relative;overflow:hidden;background:#090d16;border-radius:12px;margin:8px 0;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none}
+.crop-canvas{max-width:100%;max-height:100%;touch-action:none;cursor:crosshair}
+.crop-toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}
+.zoom-img-clickable{cursor:zoom-in;transition:transform 0.15s ease}
+.zoom-img-clickable:hover{transform:scale(1.01)}
+</style>
+</head>
+<body>
+<div class="wrap" id="appRoot">
+  <div id="safeErrBox" class="hidden"></div>
+
+  <div class="box" id="topBox">
+    <div class="top-summary-row">
+      <div class="circle" style="background:conic-gradient(#16a34a 0deg,#06b6d4 0deg 360deg)">
+        <div class="c-in">
+          <div class="c-pct">0%</div>
+          <div class="c-stat">✖ ভুল: ০</div>
+        </div>
+      </div>
+      <div class="top-h1-panel">
+        <h1 class="top-h1-main">MCQ: ০ | CQ: ০</h1>
+        <h1 class="top-h1-sub">ক: ০ | খ: ০ | ✔ সঠিক: ০</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="timer-box">
+    <div class="card-top">
+      <div>
+        <b style="font-size:15px">🎙️ কাউন্টডাউন সাবজেক্ট টাইমার ও ভয়েস (3D)</b>
+        <div style="font-size:12px;color:#cbd5e1">মেয়ে বা ছেলে ভয়েসে ও অ্যালার্মে সঠিক সময় ও সাবজেক্ট বলান</div>
+      </div>
+      <div id="countBadge" style="font-family:monospace;font-size:13px;font-weight:bold;color:#7dd3fc">০ / ১০ বার</div>
+    </div>
+
+    <div class="timer-screen">
+      <div class="sub-badge" id="activeStudySub">বাংলা ১ম পত্র</div>
+      <div class="big-digits" id="studyCountdown">02:00:00</div>
+      <div style="font-size:11px;color:#e2e8f0;margin-top:4px" id="intervalInfo">প্রতি ১২ মিনিট পরপর ভয়েসে ও অ্যালার্মে বলবে</div>
+    </div>
+
+    <div class="row-4">
+      <div><label>মোট ঘণ্টা</label><input type="number" id="setHr" value="2" min="0" max="24" onchange="recalcSchedule()"></div>
+      <div><label>মিনিট</label><input type="number" id="setMin" value="0" min="0" max="59" onchange="recalcSchedule()"></div>
+      <div><label>সেকেন্ড</label><input type="number" id="setSec" value="0" min="0" max="59" onchange="recalcSchedule()"></div>
+      <div><label>কতবার বলবে</label><input type="number" id="totalCountInput" value="10" min="1" max="500" onchange="recalcSchedule()"></div>
+    </div>
+
+    <div class="row-2">
+      <div>
+        <label>ভয়েস নির্বাচন</label>
+        <select id="voiceGenderSelect" onchange="updateVoiceChoice()">
+          <option value="FEMALE">👩 মেয়ে ভয়েস</option>
+          <option value="MALE">👨 ছেলে ভয়েস</option>
+        </select>
+      </div>
+      <div>
+        <label>দ্রুত কাউন্ট</label>
+        <select id="quickCountPreset" onchange="applyQuickPreset(this.value)">
+          <option value="">ইচ্ছামতো সংখ্যা</option>
+          <option value="10">১০ বার</option>
+          <option value="20">২০ বার</option>
+          <option value="50">৫০ বার</option>
+          <option value="100">১০০ বার</option>
+        </select>
+      </div>
+    </div>
+
+    <select id="studySubSelect" onchange="selectStudySubject(this.value)"></select>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="btn g" id="studyStartBtn" onclick="toggleStudyTimer()">▶ শুরু</button>
+      <button type="button" class="btn p" onclick="speakRemainingNow()">🔊 এখন বলান ও অ্যালার্ম</button>
+      <button type="button" class="btn o" onclick="nextStudySubject(false)">⏭ পরের সাবজেক্ট</button>
+      <button type="button" class="btn r" onclick="resetStudyTimer()">↺ রিসেট</button>
+    </div>
+
+    <div id="alarmAlertBox" class="alarm-bar hidden">
+      <span id="alarmBannerText">🔔 ঘোষণা চলছে...</span>
+      <button type="button" class="btn" style="background:#1e293b;margin-left:8px;padding:4px 10px" onclick="stopStudyAlarm()">বন্ধ করুন</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab on" id="b1" onclick="go(1)">📚 ১৩ পত্র</button>
+    <button type="button" class="tab" id="b2" onclick="go(2)">📝 পরীক্ষা</button>
+    <button type="button" class="tab mt-tab" id="b4" onclick="go(4)">🎯 মডেল টেস্ট</button>
+    <button type="button" class="tab rev-tab" id="b5" onclick="go(5)">📖 রিভাইস</button>
+    <button type="button" class="tab" id="b3" onclick="go(3)">💾 সেভ (<span id="cnt">0</span>)</button>
+  </div>
+
+  <div class="box" id="v1">
+    <div class="grid" id="pGrid"></div>
+
+    <div class="box hidden" id="ed" style="margin-top:12px;background:linear-gradient(180deg,#f8fafc 0%,#eff6ff 100%)">
+      <div class="card-top">
+        <b id="pTitle" style="font-size:16px"></b>
+        <button type="button" class="btn r" onclick="closeEd()">বন্ধ</button>
+      </div>
+
+      <!-- সব হাইড/শো বাটন এক ঘরে -->
+      <div class="hide-hub-box" id="hideHubBox">
+        <div class="card-top">
+          <b style="font-size:13px;color:#0f172a">👁️ হাইড কন্ট্রোল ঘর (MCQ, CQ, ক-খ সব একসাথে বা আলাদা)</b>
+          <button type="button" class="btn dk" id="hideAllToggleBtn" style="padding:5px 10px;font-size:12px" onclick="toggleAllSectionsHide()">🙈 সব হাইড করুন</button>
+        </div>
+        <div class="hide-hub-chips">
+          <button type="button" class="btn t" id="chip_secMcqWrite" style="padding:4px 8px;font-size:11px" onclick="toggleSectionHide('secMcqWrite')">MCQ ঘর</button>
+          <button type="button" class="btn p" id="chip_secCqBox" style="padding:4px 8px;font-size:11px" onclick="toggleSectionHide('secCqBox')">CQ ঘর</button>
+          <button type="button" class="btn" id="chip_secKaKhaBox" style="padding:4px 8px;font-size:11px" onclick="toggleSectionHide('secKaKhaBox')">ক ও খ ঘর</button>
+          <button type="button" class="btn g" id="chip_secMcqSsBox" style="padding:4px 8px;font-size:11px" onclick="toggleSectionHide('secMcqSsBox')">MCQ স্ক্রিনশট</button>
+          <button type="button" class="btn o" id="chip_secRevBox" style="padding:4px 8px;font-size:11px" onclick="toggleSectionHide('secRevBox')">রিভাইস ঘর</button>
+        </div>
+      </div>
+
+      <div class="card" id="secMcqWrite">
+        <div class="card-top">
+          <b>☑️ MCQ ঘর (লিখিত প্রশ্ন ও অপশন)</b>
+        </div>
+        <div id="secMcqWrite_body">
+          <label style="font-size:12px;font-weight:bold;display:block;margin-top:6px">অধ্যায়:</label>
+          <input type="text" id="mC" placeholder="অধ্যায়ের নাম লিখুন">
+          <label style="font-size:12px;font-weight:bold;display:block">MCQ প্রশ্ন:</label>
+          <textarea id="mQ" rows="2" placeholder="এখানে MCQ প্রশ্ন লিখুন"></textarea>
+          <input type="text" id="o1" placeholder="ক অপশন লিখুন">
+          <input type="text" id="o2" placeholder="খ অপশন লিখুন">
+          <input type="text" id="o3" placeholder="গ অপশন লিখুন">
+          <input type="text" id="o4" placeholder="ঘ অপশন লিখুন">
+          <label style="font-size:12px;font-weight:bold;display:block">সঠিক উত্তর:</label>
+          <select id="ans"><option value="A">ক</option><option value="B">খ</option><option value="C">গ</option><option value="D">ঘ</option></select>
+          <button type="button" class="btn g" onclick="saveQ('MCQ')">💾 MCQ সেভ করুন</button>
+        </div>
+      </div>
+
+      <div class="card" id="secCqBox" style="background:#faf5ff">
+        <div class="card-top">
+          <b>✍️ CQ ঘর (প্রশ্নের নিচে উত্তর ছবি + লিখিত)</b>
+          <button type="button" class="btn o" style="padding:4px 8px;font-size:11px" id="lockDraftCqBtn" onclick="toggleDraftCqLock()">🔒 CQ ছবি লক করুন</button>
+        </div>
+        <div id="secCqBox_body">
+          <div id="cqLiveStatus" class="live-ss-note" style="color:#5b21b6"></div>
+          <label style="font-size:12px;font-weight:bold;display:block;margin-top:6px">অধ্যায়ের নাম:</label>
+          <input type="text" id="cqC" placeholder="অধ্যায়ের নাম লিখুন">
+
+          <div class="qa-stack-block">
+            <b style="color:#5b21b6;font-size:13px">১. CQ প্রশ্নের ছবি (Ultra HD)</b>
+            <button type="button" class="ss-btn cq" onclick="triggerFileInput('cqQImgInput')">📷 Ultra HD প্রশ্নের ছবি দিন</button>
+            <input type="file" id="cqQImgInput" accept="image/*" style="display:none" onchange="pickCqImage(this,'Q')">
+            <div id="cqQImgWrap" class="hidden">
+              <img id="cqQImgPrev" src="" alt="CQ প্রশ্ন" class="zoom-img-clickable" onclick="openZoomViewerByKey('CQ_Q')" style="max-width:100%;max-height:170px;border-radius:6px">
+              <div style="margin-top:6px;display:flex;gap:4px;justify-content:center;flex-wrap:wrap">
+                <button type="button" class="btn p" style="padding:3px 8px;font-size:11px" onclick="openCropperForTarget('CQ_Q')">✂️ ক্রপ</button>
+                <button type="button" class="btn" style="padding:3px 8px;font-size:11px" onclick="openZoomViewerByKey('CQ_Q')">🔍 বড় করুন</button>
+                <button type="button" class="btn r" id="delDraftCqQBtn" style="padding:3px 8px;font-size:11px" onclick="clearCqImage('Q')">সরান</button>
+              </div>
+            </div>
+
+            <div class="qa-sub-ans-box">
+              <b style="color:#5b21b6;font-size:13px">↳ ২. CQ উত্তরের ছবি (নিচে, Ultra HD)</b>
+              <button type="button" class="ss-btn cq" onclick="triggerFileInput('cqAImgInput')">📷 Ultra HD উত্তরের ছবি দিন</button>
+              <input type="file" id="cqAImgInput" accept="image/*" style="display:none" onchange="pickCqImage(this,'A')">
+              <div id="cqAImgWrap" class="hidden">
+                <img id="cqAImgPrev" src="" alt="CQ উত্তর" class="zoom-img-clickable" onclick="openZoomViewerByKey('CQ_A')" style="max-width:100%;max-height:170px;border-radius:6px">
+                <div style="margin-top:6px;display:flex;gap:4px;justify-content:center;flex-wrap:wrap">
+                  <button type="button" class="btn p" style="padding:3px 8px;font-size:11px" onclick="openCropperForTarget('CQ_A')">✂️ ক্রপ</button>
+                  <button type="button" class="btn" style="padding:3px 8px;font-size:11px" onclick="openZoomViewerByKey('CQ_A')">🔍 বড় করুন</button>
+                  <button type="button" class="btn r" id="delDraftCqABtn" style="padding:3px 8px;font-size:11px" onclick="clearCqImage('A')">সরান</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <label style="font-size:12px;font-weight:bold;display:block;margin-top:8px">CQ প্রশ্ন:</label>
+          <textarea id="cqQ" rows="2" placeholder="এখানে CQ প্রশ্ন লিখুন"></textarea>
+          <label style="font-size:12px;font-weight:bold;display:block">CQ উত্তর:</label>
+          <textarea id="cqA" rows="2" placeholder="এখানে CQ উত্তর লিখুন"></textarea>
+          <button type="button" class="btn p" onclick="saveQ('CQ')">🔒 CQ সেভ ও লক করুন</button>
+        </div>
+      </div>
+
+      <div class="card" id="secKaKhaBox" style="background:linear-gradient(180deg,#f0f9ff 0%,#e0f2fe 100%);border:1.5px solid #0284c7">
+        <div class="card-top">
+          <b style="color:#0369a1;font-size:15px">📌 'ক' ও 'খ' প্রশ্ন এবং নিচে উত্তরের স্ক্রিনশট (Ultra HD)</b>
+          <button type="button" class="btn o" style="padding:4px 8px;font-size:11px" id="lockDraftKaKhaBtn" onclick="toggleDraftKaKhaLock()">🔒 একবারে লক করুন</button>
+        </div>
+        <div id="secKaKhaBox_body">
+          <div style="font-size:12px;color:#334155;margin-top:2px">ছবি সিলেক্ট করার সাথে সাথেই হাই-রেজুলেশনে দেখাবে; পরে "স্থায়ীভাবে সেভ ও লক করুন" দিলে স্থায়ীভাবে লক থাকবে</div>
+          <div id="kaKhaLiveStatus" class="live-ss-note"></div>
+
+          <label style="font-size:12px;font-weight:bold;display:block;margin-top:8px">অধ্যায় / টপিকের নাম:</label>
+          <input type="text" id="subKaKhaChap" placeholder="যেমন: ১ম অধ্যায় বা টপিকের নাম">
+
+          <div class="qa-stack-block">
+            <b style="color:#0369a1;font-size:14px">১. 'ক' প্রশ্ন স্ক্রিনশট</b>
+            <button type="button" class="ss-btn sub-qa" onclick="triggerFileInput('subKaImgInput')">📸 'ক' প্রশ্নের স্ক্রিনশট দিন</button>
+            <input type="file" id="subKaImgInput" accept="image/*" style="display:none" onchange="pickSubKaKhaImg(this,'KA_Q')">
+            <div id="subKaImgWrap" class="hidden">
+              <img id="subKaImgPrev" src="" alt="ক প্রশ্ন স্ক্রিনশট" class="zoom-img-clickable" onclick="openZoomViewerByKey('SUB_KA')" style="max-width:100%;max-height:180px;border-radius:8px;border:1px solid #7dd3fc">
+              <div style="margin-top:6px;display:flex;gap:4px;justify-content:center;flex-wrap:wrap">
+                <button type="button" class="btn t" style="padding:3px 8px;font-size:11px" onclick="openCropperForTarget('SUB_KA')">✂️ ক্রপ</button>
+                <button type="button" class="btn" style="padding:3px 8px;font-size:11px" onclick="openZoomViewerByKey('SUB_KA')">🔍 বড় করুন</button>
+                <button type="button" class="btn r" id="delDraftKaQBtn" style="padding:3px 8px;font-size:11px" onclick="clearSubKaKhaImg('KA_Q')">সরান</button>
+              </div>
+            </div>
+
+            <div class="qa-sub-ans-box">
+              <b style="color:#0f766e;font-size:14px">↳ 'ক' এর উত্তর স্ক্রিনশট (নিচে)</b>
+              <button type="button" class="ss-btn" onclick="triggerFileInput('subKaAnsInput')">📸 'ক' এর উত্তরের স্ক্রিনশট দিন</button>
+              <input type="file" id="subKaAnsInput" accept="image/*" style="display:none" onchange="pickSubKaKhaImg(this,'KA_A')">
+              <div id="subKaAnsWrap" class="hidden">
+                <img id="subKaAnsPrev" src="" alt="ক উত্তর স্ক্রিনশট" class="zoom-img-clickable" onclick="openZoomViewerByKey('SUB_KA_A')" style="max-width:100%;max-height:180px;border-radius:8px;border:1px solid #99f6e4">
+                <div style="margin-top:6px;display:flex;gap:4px;justify-content:center;flex-wrap:wrap">
+                  <button type="button" class="btn t" style="padding:3px 8px;font-size:11px" onclick="openCropperForTarget('SUB_KA_A')">✂️ ক্রপ</button>
+                  <button type="button" class="btn" style="padding:3px 8px;font-size:11px" onclick="openZoomViewerByKey('SUB_KA_A')">🔍 বড় করুন</button>
+                  <button type="button" class="btn r" id="delDraftKaABtn" style="padding:3px 8px;font-size:11px" onclick="clearSubKaKhaImg('KA_A')">সরান</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="qa-stack-block">
+            <b style="color:#0369a1;font-size:14px">২. 'খ' প্রশ্ন স্ক্রিনশট</b>
+            <button type="button" class="ss-btn sub-qa" onclick="triggerFileInput('subKhaImgInput')">📸 'খ' প্রশ্নের স্ক্রিনশট দিন</button>
+            <input type="file" id="subKhaImgInput" accept="image/*" style="display:none" onchange="pickSubKaKhaImg(this,'KHA_Q')">
+            <div id="subKhaImgWrap" class="hidden">
+              <img id="subKhaImgPrev" src="" alt="খ প্রশ্ন স্ক্রিনশট" class="zoom-img-clickable" onclick="openZoomViewerByKey('SUB_KHA')" style="max-width:100%;max-height:180px;border-radius:8px;border:1px solid #7dd3fc">
+              <div style="margin-top:6px;display:flex;gap:4px;justify-content:center;flex-wrap:wrap">
+                <button type="button" class="btn t" style="padding:3px 8px;font-size:11px" onclick="openCropperForTarget('SUB_KHA')">✂️ ক্রপ</button>
+                <button type="button" class="btn" style="padding:3px 8px;font-size:11px" onclick="openZoomViewerByKey('SUB_KHA')">🔍 বড় করুন</button>
+                <button type="button" class="btn r" id="delDraftKhaQBtn" style="padding:3px 8px;font-size:11px" onclick="clearSubKaKhaImg('KHA_Q')">সরান</button>
+              </div>
+            </div>
+
+            <div class="qa-sub-ans-box">
+              <b style="color:#0f766e;font-size:14px">↳ 'খ' এর উত্তর স্ক্রিনশট (নিচে)</b>
+              <button type="button" class="ss-btn" onclick="triggerFileInput('subKhaAnsInput')">📸 'খ' এর উত্তরের স্ক্রিনশট দিন</button>
+              <input type="file" id="subKhaAnsInput" accept="image/*" style="display:none" onchange="pickSubKaKhaImg(this,'KHA_A')">
+              <div id="subKhaAnsWrap" class="hidden">
+                <img id="subKhaAnsPrev" src="" alt="খ উত্তর স্ক্রিনশট" class="zoom-img-clickable" onclick="openZoomViewerByKey('SUB_KHA_A')" style="max-width:100%;max-height:180px;border-radius:8px;border:1px solid #99f6e4">
+                <div style="margin-top:6px;display:flex;gap:4px;justify-content:center;flex-wrap:wrap">
+                  <button type="button" class="btn t" style="padding:3px 8px;font-size:11px" onclick="openCropperForTarget('SUB_KHA_A')">✂️ ক্রপ</button>
+                  <button type="button" class="btn" style="padding:3px 8px;font-size:11px" onclick="openZoomViewerByKey('SUB_KHA_A')">🔍 বড় করুন</button>
+                  <button type="button" class="btn r" id="delDraftKhaABtn" style="padding:3px 8px;font-size:11px" onclick="clearSubKaKhaImg('KHA_A')">সরান</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:8px">
+            <button type="button" class="btn g" onclick="saveSubKaKhaPair()">🔒 স্থায়ীভাবে সেভ ও লক করুন</button>
+          </div>
+          <div id="subKaKhaSavedList" style="margin-top:8px"></div>
+        </div>
+      </div>
+
+      <div class="card" id="secMcqSsBox" style="background:#f0fdfa">
+        <div class="card-top">
+          <b>🖼️ MCQ স্ক্রিনশট ঘর (Ultra HD + হাত দিয়ে ক্রপ ও বড় করে দেখুন)</b>
+        </div>
+        <div id="secMcqSsBox_body">
+          <label style="font-size:12px;font-weight:bold;display:block;margin-top:6px">অধ্যায়ের নাম:</label>
+          <input type="text" id="mcqImgChap" placeholder="এখানে অধ্যায়ের নাম লিখুন">
+          <button type="button" class="ss-btn" onclick="triggerFileInput('mcqImgInput')">📸 Ultra HD MCQ স্ক্রিনশট / ছবি সিলেক্ট করুন</button>
+          <input type="file" id="mcqImgInput" accept="image/*" style="display:none" onchange="sendLockedImg(this)">
+          <div id="ssStatusText" class="live-ss-note" style="color:#0f766e"></div>
+
+          <div id="lockedImgWrap" class="pinned-box hidden">
+            <div class="card-top">
+              <span style="color:#0f766e;font-weight:bold">📌 Ultra HD স্ক্রিনশট যুক্ত আছে (স্থায়ীভাবে সেভ হবে)</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button type="button" class="btn t" style="padding:4px 8px;font-size:12px" onclick="openCropperForTarget('LOCKED_MCQ')">✂️ হাত দিয়ে ক্রপ করুন</button>
+                <button type="button" class="btn" style="padding:4px 8px;font-size:12px" onclick="openZoomViewerByKey('LOCKED_MCQ')">🔍 বড় করে দেখুন</button>
+                <button type="button" class="btn r" style="padding:4px 8px;font-size:12px" onclick="clearLockedImg()">ছবি সরান</button>
+              </div>
+            </div>
+            <div id="lockedImgPreviewBox" style="margin-top:6px;text-align:center">
+              <img id="lockedImgPrev" src="" alt="MCQ স্ক্রিনশট" class="zoom-img-clickable" onclick="openZoomViewerByKey('LOCKED_MCQ')" style="max-width:100%;max-height:220px;border-radius:8px;border:1px solid #99f6e4">
+            </div>
+            <div class="bulk-row">
+              <button type="button" class="btn o" onclick="addBulkMcqSerials(30)">⚡ ৩০টি সিরিয়াল MCQ</button>
+              <input type="number" id="customBulkCount" class="bulk-num" value="25" min="1" max="100">
+              <button type="button" class="btn t" onclick="addBulkMcqSerials()">+ কাস্টম যোগ</button>
+              <button type="button" class="btn t" onclick="addMcqSerialFromImg()">+ ১টি যোগ</button>
+              <button type="button" class="btn" id="layoutToggleBtn" onclick="toggleMcqLayout()">⇄ ৩×১০ গ্রিড</button>
+              <button type="button" class="btn g" onclick="saveAllImgMcqs()">💾 সব MCQ সেভ</button>
+            </div>
+            <div id="quickAllAnsBar" class="hidden" style="margin-top:8px">
+              <span style="font-size:12px;font-weight:bold;color:#0f766e">সব উত্তর একসাথে: </span>
+              <button type="button" class="btn t" style="padding:4px 8px;font-size:12px" onclick="setAllQueueAns('A')">সব ক</button>
+              <button type="button" class="btn t" style="padding:4px 8px;font-size:12px" onclick="setAllQueueAns('B')">সব খ</button>
+              <button type="button" class="btn t" style="padding:4px 8px;font-size:12px" onclick="setAllQueueAns('C')">সব গ</button>
+              <button type="button" class="btn t" style="padding:4px 8px;font-size:12px" onclick="setAllQueueAns('D')">সব ঘ</button>
+            </div>
+          </div>
+
+          <div id="mcqSerialList" class="mcq-list-wrap"></div>
+        </div>
+      </div>
+
+      <div class="card" id="secRevBox" style="background:linear-gradient(180deg,#ecfdf5 0%,#d1fae5 100%);border:1.5px solid #059669">
+        <div class="card-top">
+          <b style="color:#065f46;font-size:15px">📖 রিভাইস স্ক্রিনশট ঘর (Ultra HD রিভাইস)</b>
+        </div>
+        <div id="secRevBox_body">
+          <div style="font-size:12px;color:#064e3b;margin-top:2px">উপরের 'রিভাইস' ট্যাবে সব সাবজেক্টের রিভাইস স্ক্রিনশট একসাথে দেখতে পারবেন</div>
+          <div id="revLiveStatus" class="live-ss-note" style="color:#047857"></div>
+          <label style="font-size:12px;font-weight:bold;display:block;margin-top:6px">রিভাইস টপিক / অধ্যায়:</label>
+          <input type="text" id="revChapInput" placeholder="যেমন: সূত্র ও গুরুত্বপূর্ণ পয়েন্ট">
+          <button type="button" class="ss-btn rev" onclick="triggerFileInput('revImgInput')">📸 Ultra HD রিভাইস স্ক্রিনশট সিলেক্ট করুন</button>
+          <input type="file" id="revImgInput" accept="image/*" style="display:none" onchange="pickRevImage(this)">
+          <div id="revDraftWrap" class="hidden" style="text-align:center;margin-bottom:8px">
+            <img id="revDraftPrev" src="" alt="রিভাইস স্ক্রিনশট" class="zoom-img-clickable" onclick="openZoomViewerByKey('REV_DRAFT')" style="max-width:100%;max-height:180px;border-radius:8px;border:1px solid #34d399">
+            <div style="margin-top:6px;display:flex;gap:4px;justify-content:center;flex-wrap:wrap">
+              <button type="button" class="btn t" style="padding:3px 8px;font-size:11px" onclick="openCropperForTarget('REV_DRAFT')">✂️ ক্রপ</button>
+              <button type="button" class="btn" style="padding:3px 8px;font-size:11px" onclick="openZoomViewerByKey('REV_DRAFT')">🔍 বড় করুন</button>
+              <button type="button" class="btn r" style="padding:3px 8px;font-size:11px" onclick="clearRevDraft()">সরান</button>
+            </div>
+          </div>
+          <button type="button" class="btn g" onclick="saveRevScreenshot()">💾 রিভাইস স্ক্রিনশট সেভ করুন</button>
+        </div>
+      </div>
+
+      <div id="pList"></div>
+    </div>
+  </div>
+
+  <div class="box hidden" id="v2">
+    <label style="font-size:13px;font-weight:bold">পত্র নির্বাচন:</label>
+    <select id="exP" onchange="loadC()"></select>
+    <label style="font-size:13px;font-weight:bold">অধ্যায় নির্বাচন:</label>
+    <select id="exC"><option value="ALL">সব অধ্যায়</option></select>
+    <label style="font-size:13px;font-weight:bold">প্রশ্নের ধরন:</label>
+    <select id="exType">
+      <option value="ALL">সব প্রশ্ন (MCQ + CQ + ক + খ)</option>
+      <option value="MCQ">শুধু MCQ পরীক্ষা</option>
+      <option value="CQ">শুধু CQ পরীক্ষা</option>
+      <option value="KA">শুধু 'ক' (KA) পরীক্ষা</option>
+      <option value="KHA">শুধু 'খ' (KHA) পরীক্ষা</option>
+      <option value="SUB_KAKHA">শুধু ক ও খ প্রশ্ন-উত্তর সেট</option>
+    </select>
+    <label style="font-size:13px;font-weight:bold">সময় (মিনিট):</label>
+    <input type="number" id="exM" value="30" min="1">
+    <button type="button" class="btn" onclick="startExam()">পরীক্ষা শুরু</button>
+    <div id="exArea" style="margin-top:10px"></div>
+  </div>
+
+  <div class="box hidden" id="v4">
+    <div class="mt-timer-panel">
+      <div class="card-top">
+        <b style="font-size:15px;color:#fde047">⏱️ মডেল টেস্ট কাউন্টডাউন টাইমার (নিজের ইচ্ছামতো সময়)</b>
+        <span id="mtTimerStatusLbl" style="font-size:12px;color:#86efac;font-weight:bold">প্রস্তুত</span>
+      </div>
+      <div class="mt-clock-digits" id="mtCountdownDisplay">00:45:00</div>
+      <div class="row-3">
+        <div><label style="font-size:12px;color:#e2e8f0">ঘণ্টা</label><input type="number" id="mtSetHr" value="0" min="0" max="24" onchange="syncMtCustomTime()"></div>
+        <div><label style="font-size:12px;color:#e2e8f0">মিনিট</label><input type="number" id="mtSetMin" value="45" min="0" max="59" onchange="syncMtCustomTime()"></div>
+        <div><label style="font-size:12px;color:#e2e8f0">সেকেন্ড</label><input type="number" id="mtSetSec" value="0" min="0" max="59" onchange="syncMtCustomTime()"></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
+        <button type="button" class="btn g" id="mtTimerStartBtn" onclick="toggleMtCountdown()">▶ কাউন্ট শুরু</button>
+        <button type="button" class="btn r" onclick="resetMtCountdown()">↺ রিসেট</button>
+      </div>
+    </div>
+
+    <div class="mt-hero">
+      <b style="font-size:16px;color:#be123c">🎯 স্পেশাল মডেল টেস্ট (MCQ অপশনসহ + CQ শুধু প্রশ্ন)</b>
+      <div class="grid" style="margin-top:8px">
+        <div><label style="font-size:12px;font-weight:bold">পত্র নির্বাচন:</label><select id="mtP" onchange="loadMtC()"></select></div>
+        <div><label style="font-size:12px;font-weight:bold">অধ্যায় নির্বাচন:</label><select id="mtC"><option value="ALL">সব অধ্যায়</option></select></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn pk" onclick="initSpecialModelTest()">🎲 উল্টাপাল্টা মডেল টেস্ট তৈরি করুন</button>
+        <button type="button" class="btn t" onclick="reshuffleModelTest()">🔀 আবার উল্টাপাল্টা করুন</button>
+      </div>
+    </div>
+
+    <div id="mtQuestionsContainer"></div>
+
+    <div class="card" style="background:#fff1f2;border:1.5px solid #fb7185;margin-top:12px">
+      <b style="font-size:15px;color:#9f1239">📸 উত্তর স্ক্রিনশট আপলোড ও মার্ক যাচাই</b>
+      <button type="button" class="ss-btn mt" onclick="triggerFileInput('mtAnsSsInput')">📷 Ultra HD উত্তরের স্ক্রিনশট দিন</button>
+      <input type="file" id="mtAnsSsInput" accept="image/*" style="display:none" onchange="handleMtAnswerSs(this)">
+      <div id="mtAnsSsPreviewBox" class="hidden" style="text-align:center;margin-bottom:8px">
+        <img id="mtAnsSsImg" src="" alt="উত্তর স্ক্রিনশট" class="zoom-img-clickable" onclick="openZoomViewerByKey('MT_ANS')" style="max-width:100%;max-height:190px;border-radius:8px">
+        <div style="margin-top:6px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="btn pk" style="padding:4px 8px;font-size:11px" onclick="openCropperForTarget('MT_ANS')">✂️ ক্রপ করুন</button>
+          <button type="button" class="btn" style="padding:4px 8px;font-size:11px" onclick="openZoomViewerByKey('MT_ANS')">🔍 বড় করুন</button>
+          <button type="button" class="btn r" style="padding:4px 8px;font-size:11px" onclick="clearMtAnswerSs()">সরান</button>
+        </div>
+      </div>
+      <div id="mtVerifyChecklist"></div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn g" onclick="calculateAndSpeakModelScore()">📊 মার্ক হিসাব ও ভয়েস</button>
+        <button type="button" class="btn o" onclick="speakRoastToneOnly()">🤬 বকুনি টোন</button>
+      </div>
+      <div id="mtScoreResultBox" class="mt-score-board hidden"></div>
+    </div>
+  </div>
+
+  <div class="box hidden" id="v5">
+    <div class="card-top">
+      <b style="font-size:16px;color:#065f46">📖 সব সাবজেক্টের রিভাইস স্ক্রিনশট</b>
+      <span style="font-size:12px;color:#047857;font-weight:bold">ছবিতে ক্লিক করে বড় করে দেখুন</span>
+    </div>
+    <div class="row-2" style="margin-top:8px">
+      <div>
+        <label style="font-size:12px;font-weight:bold">পত্র ফিল্টার:</label>
+        <select id="revFilterP" onchange="renderAllSubjectsRevision()"></select>
+      </div>
+      <div>
+        <label style="font-size:12px;font-weight:bold">স্ক্রিনশটের ধরন:</label>
+        <select id="revFilterKind" onchange="renderAllSubjectsRevision()">
+          <option value="ALL">সব রিভাইস ও প্রশ্ন-উত্তর স্ক্রিনশট</option>
+          <option value="REV_ONLY">শুধু রিভাইস স্ক্রিনশট</option>
+          <option value="KA_KHA">শুধু ক ও খ স্ক্রিনশট</option>
+          <option value="CQ_MCQ">শুধু CQ ও MCQ স্ক্রিনশট</option>
+        </select>
+      </div>
+    </div>
+    <div id="revAllSubjectsList" style="margin-top:8px"></div>
+  </div>
+
+  <div class="box hidden" id="v3">
+    <div class="backup-bar">
+      <button type="button" class="btn t" onclick="exportBackup()">⬇ ব্যাকআপ ডাউনলোড</button>
+      <button type="button" class="btn o" onclick="triggerFileInput('backupFileInp')">⬆ ব্যাকআপ রিস্টোর</button>
+      <input type="file" id="backupFileInp" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
+    </div>
+    <div id="storageStatusNote" style="font-size:12px;color:#0f766e;font-weight:bold;margin-bottom:8px"></div>
+    <label style="font-size:13px;font-weight:bold">পত্র নির্বাচন:</label>
+    <select id="alP" onchange="resetAlLimitAndShow()"></select>
+    <label style="font-size:13px;font-weight:bold">ধরন ফিল্টার:</label>
+    <select id="alType" onchange="resetAlLimitAndShow()">
+      <option value="ALL">সব প্রশ্ন</option>
+      <option value="MCQ">শুধু MCQ</option>
+      <option value="CQ">শুধু CQ</option>
+      <option value="SUB_KAKHA">প্রশ্ন ও উত্তর স্ক্রিনশট</option>
+      <option value="REV">রিভাইস স্ক্রিনশট</option>
+    </select>
+    <div id="alList"></div>
+  </div>
+</div>
+
+<div id="cropModal" class="crop-modal hidden">
+  <div class="crop-header">
+    <div>
+      <b style="font-size:15px">✂️ হাত দিয়ে ক্রপ করুন (Ultra HD)</b>
+      <div id="cropHintText" style="font-size:11px;color:#cbd5e1">আঙুল বা মাউস ড্র্যাগ করে প্রয়োজনীয় অংশ সিলেক্ট করুন</div>
+    </div>
+    <button type="button" class="btn r" onclick="closeCropModal()">✕ বাতিল</button>
+  </div>
+  <div class="crop-stage-wrap" id="cropStageWrap">
+    <canvas id="cropCanvas" class="crop-canvas"></canvas>
+  </div>
+  <div class="crop-toolbar">
+    <button type="button" class="btn o" onclick="selectFullImageCrop()">⬜ পুরো ছবি</button>
+    <button type="button" class="btn" onclick="resetCropBox()">↺ রিসেট বক্স</button>
+    <button type="button" class="btn g" onclick="applyCropSelection()">✔ ক্রপ ও Ultra HD সেভ</button>
+  </div>
+</div>
+
+<div id="zoomModal" class="crop-modal hidden">
+  <div class="crop-header">
+    <div>
+      <b style="font-size:15px">🔍 Ultra HD স্ক্রিনশট জুম ভিউ</b>
+      <div style="font-size:11px;color:#cbd5e1">ছবি বড় করে ড্র্যাগ করে স্পষ্টভাবে দেখুন</div>
+    </div>
+    <button type="button" class="btn r" onclick="closeZoomModal()">✕ বন্ধ করুন</button>
+  </div>
+  <div class="crop-stage-wrap" id="zoomStageWrap">
+    <img id="zoomTargetImg" src="" alt="বড় ছবি" style="max-width:none;transform-origin:center center;touch-action:none;cursor:grab">
+  </div>
+  <div class="crop-toolbar">
+    <button type="button" class="btn" onclick="adjustZoomScale(-0.35)">➖ ছোট</button>
+    <span id="zoomPctLabel" style="font-family:monospace;font-weight:bold;padding:0 6px">100%</span>
+    <button type="button" class="btn g" onclick="adjustZoomScale(0.35)">➕ বড় করুন</button>
+    <button type="button" class="btn o" onclick="resetZoomView()">↺ ১০০%</button>
+  </div>
+</div>
+
+<script>
+window.onerror = function(msg, src, line){
+  try{
+    var b = document.getElementById("safeErrBox");
+    if(b){ b.className = ""; b.innerText = "সুরক্ষা চালু: " + msg + " (লাইন " + line + ")"; }
+    if(document.getElementById("v1")) document.getElementById("v1").classList.remove("hidden");
+  }catch(e){}
+  return true;
+};
+
+var P = [
+  ["বাংলা ১ম পত্র","#e11d48","বাংলা ১ম পত্র"],["বাংলা ২য় পত্র","#db2777","বাংলা ২য় পত্র"],
+  ["ইংরেজি ১ম পত্র","#2563eb","ইংরেজি ১ম পত্র"],["ইংরেজি ২য় পত্র","#0284c7","ইংরেজি ২য় পত্র"],
+  ["পদার্থবিজ্ঞান ১ম পত্র","#7c3aed","পদার্থবিজ্ঞান ১ম পত্র"],["পদার্থবিজ্ঞান ২য় পত্র","#6d28d9","পদার্থবিজ্ঞান ২য় পত্র"],
+  ["রসায়ন ১ম পত্র","#d97706","রসায়ন ১ম পত্র"],["রসায়ন ২য় পত্র","#ea580c","রসায়ন ২য় পত্র"],
+  ["জীববিজ্ঞান ১ম পত্র","#16a34a","জীববিজ্ঞান ১ম পত্র"],["জীববিজ্ঞান ২য় পত্র","#059669","জীববিজ্ঞান ২য় পত্র"],
+  ["উচ্চতর গণিত ১ম পত্র","#4f46e5","উচ্চতর গণিত ১ম পত্র"],["উচ্চতর গণিত ২য় পত্র","#4338ca","উচ্চতর গণিত ২য় পত্র"],
+  ["তথ্য ও যোগাযোগ প্রযুক্তি","#0f766e","আইসিটি"]
+];
+var BN = {A:"ক",B:"খ",C:"গ",D:"ঘ"};
+var QK = "hsc_13_v11_q", RK = "hsc_13_v11_r", IMG_DRAFT_K = "hsc_13_v11_imgs";
+var IDB_NAME = "HSC_13_Permanent_DB", IDB_STORE = "kv_store";
+var idbInstance = null;
+
+var HIDE_SECTIONS = ["secMcqWrite", "secCqBox", "secKaKhaBox", "secMcqSsBox", "secRevBox"];
+
+function openPermanentDB(cb){
+  try{
+    if(!window.indexedDB){ cb(null); return; }
+    if(idbInstance){ cb(idbInstance); return; }
+    var req = window.indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = function(ev){
+      var dbObj = ev.target.result;
+      if(!dbObj.objectStoreNames.contains(IDB_STORE)){
+        dbObj.createObjectStore(IDB_STORE);
+      }
+    };
+    req.onsuccess = function(ev){
+      idbInstance = ev.target.result;
+      cb(idbInstance);
+    };
+    req.onerror = function(){ cb(null); };
+  }catch(e){
+    cb(null);
+  }
+}
+
+function idbSet(key, val){
+  openPermanentDB(function(dbObj){
+    if(!dbObj) return;
+    try{
+      var tx = dbObj.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).put(val, key);
+    }catch(e){}
+  });
+}
+
+function idbGet(key, cb){
+  openPermanentDB(function(dbObj){
+    if(!dbObj){ cb(null); return; }
+    try{
+      var tx = dbObj.transaction(IDB_STORE, "readonly");
+      var req = tx.objectStore(IDB_STORE).get(key);
+      req.onsuccess = function(){ cb(req.result); };
+      req.onerror = function(){ cb(null); };
+    }catch(e){ cb(null); }
+  });
+}
+
+var db = [], st = [];
+var isGrid30Layout = false;
+var uidCounter = 1;
+var lastDrawKey = "";
+var lastStorageMsg = "";
+var pListLimit = 5;
+var alListLimit = 5;
+
+var lockedImg = "", cqQImgData = "", cqAImgData = "", revDraftImgData = "";
+var subKaImgData = "", subKaAnsImgData = "", subKhaImgData = "", subKhaAnsImgData = "";
+var draftKaKhaLocked = false, draftCqLocked = false;
+var imgMcqQueue = [];
+var cur = "", qList = [], idx = 0, rightC = 0, wrongC = 0, done = 0, sec = 0, tm = 0;
+var wrongItems = [];
+var mtQuestions = [], mtPreselectedAns = {}, mtCheckedParts = {}, mtAnswerSsData = "";
+var lastMtEvaluation = {earned:0, total:0, wrongCount:0};
+
+var mtCustomTotalSec = 2700, mtRemSec = 2700, mtTimerRunning = false, mtTimerInterval = 0;
+
+var studySubIdx = 0, customTotalSec = 7200, studyRemSec = 7200;
+var targetCountTimes = 10, stepSecInterval = 720, firedCountStep = 0;
+var studyRunning = false, studyInterval = 0, selectedVoiceGender = "FEMALE";
+var alarmIsRinging = false;
+var alarmBeepTimer = 0, audioCtxRef = null;
+
+var cropTargetType = "";
+var cropSourceImg = new Image();
+var cropDisplayW = 0, cropDisplayH = 0, cropOffsetX = 0, cropOffsetY = 0;
+var cropRect = { x: 0, y: 0, w: 0, h: 0 };
+var cropDragging = false, cropStartPt = { x: 0, y: 0 };
+var zoomScale = 1, zoomPanX = 0, zoomPanY = 0, zoomDragging = false, zoomLastPt = { x: 0, y: 0 };
+
+function el(id){ return document.getElementById(id); }
+function nextUid(){ uidCounter += 1; return "q_" + uidCounter + "_" + Date.now(); }
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function triggerFileInput(id){
+  var inp = el(id);
+  if(!inp) return;
+  try{ inp.value = ""; }catch(e){}
+  try{ inp.click(); }catch(e){
+    alert("ফাইল নির্বাচন করা যাচ্ছে না, অনুগ্রহ করে আবার চাপ দিন।");
+  }
+}
+
+function syncHideHubState(){
+  var allHidden = true;
+  HIDE_SECTIONS.forEach(function(secId){
+    var b = el(secId + "_body");
+    var chip = el("chip_" + secId);
+    var isHid = !!(b && b.classList.contains("hidden"));
+    if(!isHid) allHidden = false;
+    if(chip){
+      chip.style.opacity = isHid ? "0.55" : "1";
+    }
+  });
+  var masterBtn = el("hideAllToggleBtn");
+  if(masterBtn){
+    masterBtn.innerText = allHidden ? "👁️ সব শো করুন" : "🙈 সব হাইড করুন";
+    masterBtn.className = "btn " + (allHidden ? "g" : "dk");
+  }
+}
+
+function toggleSectionHide(secId){
+  var bodyEl = el(secId + "_body");
+  if(!bodyEl) return;
+  bodyEl.classList.toggle("hidden");
+  syncHideHubState();
+}
+
+function toggleAllSectionsHide(){
+  var anyVisible = HIDE_SECTIONS.some(function(secId){
+    var b = el(secId + "_body");
+    return b && !b.classList.contains("hidden");
+  });
+  HIDE_SECTIONS.forEach(function(secId){
+    var b = el(secId + "_body");
+    if(!b) return;
+    if(anyVisible) b.classList.add("hidden");
+    else b.classList.remove("hidden");
+  });
+  syncHideHubState();
+}
+
+function getDraftPayload(){
+  return {
+    lockedImg: lockedImg || "",
+    cqQImgData: cqQImgData || "",
+    cqAImgData: cqAImgData || "",
+    revDraftImgData: revDraftImgData || "",
+    subKaImgData: subKaImgData || "",
+    subKaAnsImgData: subKaAnsImgData || "",
+    subKhaImgData: subKhaImgData || "",
+    subKhaAnsImgData: subKhaAnsImgData || "",
+    draftKaKhaLocked: !!draftKaKhaLocked,
+    draftCqLocked: !!draftCqLocked,
+    mtAnswerSsData: mtAnswerSsData || ""
+  };
+}
+
+function saveDraftImages(){
+  var payload = getDraftPayload();
+  idbSet(IMG_DRAFT_K, payload);
+  try{
+    if(window.localStorage){
+      window.localStorage.setItem(IMG_DRAFT_K, JSON.stringify(payload));
+    }
+  }catch(e){}
+}
+
+function loadSafeArray(key){
+  try{
+    if(!window.localStorage) return [];
+    var raw = window.localStorage.getItem(key);
+    if(!raw) return [];
+    var parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  }catch(e){
+    return [];
+  }
+}
+
+function saveList(primaryKey, arr){
+  idbSet(primaryKey, arr);
+  try{
+    if(window.localStorage){
+      window.localStorage.setItem(primaryKey, JSON.stringify(arr));
+    }
+    lastStorageMsg = "✅ স্থায়ীভাবে সেভ আছে (মোট: " + arr.length + "টি)";
+  }catch(e){
+    lastStorageMsg = "✅ IndexedDB-তে স্থায়ীভাবে সেভ আছে (মোট: " + arr.length + "টি)";
+  }
+  if(el("storageStatusNote")) el("storageStatusNote").innerText = lastStorageMsg;
+}
+
+db = loadSafeArray(QK);
+st = loadSafeArray(RK);
+(function initFromLocalDraft(){
+  try{
+    if(!window.localStorage) return;
+    var raw = window.localStorage.getItem(IMG_DRAFT_K);
+    if(!raw) return;
+    var d = JSON.parse(raw);
+    if(d && typeof d === "object"){
+      lockedImg = d.lockedImg || "";
+      cqQImgData = d.cqQImgData || "";
+      cqAImgData = d.cqAImgData || "";
+      revDraftImgData = d.revDraftImgData || "";
+      subKaImgData = d.subKaImgData || "";
+      subKaAnsImgData = d.subKaAnsImgData || "";
+      subKhaImgData = d.subKhaImgData || "";
+      subKhaAnsImgData = d.subKhaAnsImgData || "";
+      draftKaKhaLocked = !!d.draftKaKhaLocked;
+      draftCqLocked = !!d.draftCqLocked;
+      mtAnswerSsData = d.mtAnswerSsData || "";
+    }
+  }catch(e){}
+})();
+
+function hydrateFromIndexedDB(){
+  idbGet(QK, function(savedQ){
+    if(Array.isArray(savedQ) && savedQ.length >= db.length){
+      db = savedQ;
+      lastDrawKey = "";
+      drawP();
+      drawCircle();
+      if(cur){ showSubKaKhaSaved(); showPList(); }
+      if(el("cnt")) el("cnt").innerText = db.length;
+    }
+  });
+  idbGet(RK, function(savedR){
+    if(Array.isArray(savedR) && savedR.length >= st.length){
+      st = savedR;
+      drawCircle();
+    }
+  });
+  idbGet(IMG_DRAFT_K, function(d){
+    if(d && typeof d === "object"){
+      lockedImg = d.lockedImg || lockedImg;
+      cqQImgData = d.cqQImgData || cqQImgData;
+      cqAImgData = d.cqAImgData || cqAImgData;
+      revDraftImgData = d.revDraftImgData || revDraftImgData;
+      subKaImgData = d.subKaImgData || subKaImgData;
+      subKaAnsImgData = d.subKaAnsImgData || subKaAnsImgData;
+      subKhaImgData = d.subKhaImgData || subKhaImgData;
+      subKhaAnsImgData = d.subKhaAnsImgData || subKhaAnsImgData;
+      if(typeof d.draftKaKhaLocked === "boolean") draftKaKhaLocked = d.draftKaKhaLocked;
+      if(typeof d.draftCqLocked === "boolean") draftCqLocked = d.draftCqLocked;
+      mtAnswerSsData = d.mtAnswerSsData || mtAnswerSsData;
+      syncLockedImgView();
+      syncCqImgViews();
+      syncSubKaKhaViews();
+      syncRevDraftView();
+      syncMtAnsSsView();
+    }
+  });
+}
+
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function fmtHMS(s){
+  var v = Math.max(0, s);
+  return pad2(Math.floor(v/3600)) + ":" + pad2(Math.floor((v%3600)/60)) + ":" + pad2(v%60);
+}
+function fmtTime(s){
+  var v = Math.max(0, s);
+  return pad2(Math.floor(v/60)) + ":" + pad2(v%60);
+}
+function toBanglaDigits(str){
+  var m = {"0":"০","1":"১","2":"২","3":"৩","4":"৪","5":"৫","6":"৬","7":"৭","8":"৮","9":"৯"};
+  return String(str).replace(/[0-9]/g, function(d){ return m[d] || d; });
+}
+
+function playAlarmToneBurst(){
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    if(!audioCtxRef) audioCtxRef = new AC();
+    if(audioCtxRef.state === "suspended") audioCtxRef.resume();
+    var now = audioCtxRef.currentTime;
+    [0, 0.25].forEach(function(offset){
+      var osc = audioCtxRef.createOscillator();
+      var gain = audioCtxRef.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(880, now + offset);
+      gain.gain.setValueAtTime(0.001, now + offset);
+      gain.gain.exponentialRampToValueAtTime(0.22, now + offset + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
+      osc.connect(gain);
+      gain.connect(audioCtxRef.destination);
+      osc.start(now + offset);
+      osc.stop(now + offset + 0.19);
+    });
+  }catch(e){}
+}
+
+function startAlarmSoundLoop(){
+  clearInterval(alarmBeepTimer);
+  playAlarmToneBurst();
+  var pulses = 0;
+  alarmBeepTimer = setInterval(function(){
+    pulses += 1;
+    if(!alarmIsRinging || pulses >= 6){
+      clearInterval(alarmBeepTimer);
+      return;
+    }
+    playAlarmToneBurst();
+  }, 1400);
+}
+
+function pickSafeVoice(gender){
+  try{
+    if(!("speechSynthesis" in window)) return null;
+    var voices = window.speechSynthesis.getVoices();
+    if(!voices || !voices.length) return null;
+    var bnFemale = voices.find(function(v){
+      var n = ((v.name || "") + " " + (v.lang || "")).toLowerCase();
+      var isBn = n.indexOf("bn") !== -1 || n.indexOf("bangla") !== -1 || n.indexOf("bengali") !== -1;
+      var isMale = ["male","man","david","mark","rishi","daniel"].some(function(k){ return n.indexOf(k) !== -1; });
+      return isBn && !isMale;
+    });
+    var bnMale = voices.find(function(v){
+      var n = ((v.name || "") + " " + (v.lang || "")).toLowerCase();
+      var isBn = n.indexOf("bn") !== -1 || n.indexOf("bangla") !== -1 || n.indexOf("bengali") !== -1;
+      var isMale = ["male","man","david","mark","rishi","daniel"].some(function(k){ return n.indexOf(k) !== -1; });
+      return isBn && isMale;
+    });
+    var anyBn = voices.find(function(v){
+      var n = ((v.name || "") + " " + (v.lang || "")).toLowerCase();
+      return n.indexOf("bn") !== -1 || n.indexOf("bangla") !== -1 || n.indexOf("bengali") !== -1;
+    });
+    return gender === "MALE" ? (bnMale || anyBn || voices[0]) : (bnFemale || anyBn || voices[0]);
+  }catch(e){
+    return null;
+  }
+}
+
+function speakSelectedVoice(sentence, rateVal, pitchVal){
+  playAlarmToneBurst();
+  try{
+    if(!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+    var v = pickSafeVoice(selectedVoiceGender);
+    var u = new SpeechSynthesisUtterance(String(sentence || ""));
+    if(v) u.voice = v;
+    u.lang = (v && v.lang) ? v.lang : "bn-BD";
+    u.rate = rateVal || 0.98;
+    u.pitch = pitchVal || (selectedVoiceGender === "MALE" ? 0.72 : 1.32);
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+function getRemainingCountdownSentence(){
+  var subName = (P[studySubIdx] && (P[studySubIdx][2] || P[studySubIdx][0])) || "বাংলা ১ম পত্র";
+  if(studyRemSec <= 0) return subName + " পড়ার নির্ধারিত সময় শেষ হয়েছে।";
+  var h = Math.floor(studyRemSec / 3600);
+  var m = Math.floor((studyRemSec % 3600) / 60);
+  var s = studyRemSec % 60;
+  var parts = [];
+  if(h > 0) parts.push(toBanglaDigits(h) + " ঘণ্টা");
+  if(m > 0) parts.push(toBanglaDigits(m) + " মিনিট");
+  if(s > 0) parts.push(toBanglaDigits(s) + " সেকেন্ড");
+  return subName + " পড়ার বাকি আছে " + (parts.length ? parts.join(" ") : "০ সেকেন্ড") + "। মন দিয়ে পড়ো।";
+}
+
+function updateVoiceChoice(){
+  selectedVoiceGender = (el("voiceGenderSelect") && el("voiceGenderSelect").value) || "FEMALE";
+  syncStudyClockUI(false);
+}
+function applyQuickPreset(val){
+  if(!val) return;
+  if(el("totalCountInput")) el("totalCountInput").value = val;
+  recalcSchedule();
+}
+function recalcSchedule(){
+  var hr = Math.max(0, Math.min(24, parseInt(el("setHr") && el("setHr").value, 10) || 0));
+  var mn = Math.max(0, Math.min(59, parseInt(el("setMin") && el("setMin").value, 10) || 0));
+  var sc = Math.max(0, Math.min(59, parseInt(el("setSec") && el("setSec").value, 10) || 0));
+  customTotalSec = Math.max(1, hr*3600 + mn*60 + sc);
+  targetCountTimes = Math.max(1, Math.min(500, parseInt(el("totalCountInput") && el("totalCountInput").value, 10) || 10));
+  stepSecInterval = Math.max(1, Math.floor(customTotalSec / targetCountTimes));
+  firedCountStep = 0;
+  if(!studyRunning) studyRemSec = customTotalSec;
+  syncStudyClockUI(false);
+}
+function formatIntervalDesc(secVal){
+  if(secVal >= 3600) return "প্রতি " + toBanglaDigits((secVal/3600).toFixed(1).replace(/\.0$/,"")) + " ঘণ্টা পরপর";
+  if(secVal >= 60) return "প্রতি " + toBanglaDigits((secVal/60).toFixed(1).replace(/\.0$/,"")) + " মিনিট পরপর";
+  return "প্রতি " + toBanglaDigits(secVal) + " সেকেন্ড পরপর";
+}
+function initStudyClock(){
+  var sel = el("studySubSelect");
+  if(sel){
+    sel.innerHTML = P.map(function(x, i){ return '<option value="'+i+'">'+esc(x[0])+'</option>'; }).join("");
+  }
+  recalcSchedule();
+}
+function syncStudyClockUI(redrawGrid){
+  var curName = (P[studySubIdx] && P[studySubIdx][0]) || P[0][0];
+  if(el("studySubSelect")) el("studySubSelect").value = String(studySubIdx);
+  if(el("activeStudySub")) el("activeStudySub").innerText = curName;
+  if(el("studyCountdown")) el("studyCountdown").innerText = fmtHMS(studyRemSec);
+  if(el("countBadge")) el("countBadge").innerText = toBanglaDigits(firedCountStep) + " / " + toBanglaDigits(targetCountTimes) + " বার";
+  if(el("intervalInfo")){
+    var vLbl = selectedVoiceGender === "MALE" ? "ছেলে ভয়েসে" : "মেয়ে ভয়েসে";
+    el("intervalInfo").innerText = formatIntervalDesc(stepSecInterval) + " " + vLbl + " ও অ্যালার্মে বাকি সময় বলবে";
+  }
+  if(el("studyStartBtn")) el("studyStartBtn").innerText = studyRunning ? "⏸ বিরতি" : "▶ শুরু";
+  if(redrawGrid !== false) drawP();
+}
+function selectStudySubject(val){
+  studySubIdx = Math.max(0, Math.min(P.length - 1, parseInt(val, 10) || 0));
+  studyRemSec = customTotalSec;
+  firedCountStep = 0;
+  syncStudyClockUI(true);
+}
+function speakRemainingNow(){
+  var phrase = getRemainingCountdownSentence();
+  alarmIsRinging = true;
+  if(el("alarmBannerText")) el("alarmBannerText").innerText = "🔔 " + phrase;
+  if(el("alarmAlertBox")) el("alarmAlertBox").classList.remove("hidden");
+  drawP();
+  startAlarmSoundLoop();
+  speakSelectedVoice(phrase);
+}
+function toggleStudyTimer(){
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(AC && !audioCtxRef) audioCtxRef = new AC();
+    if(audioCtxRef && audioCtxRef.state === "suspended") audioCtxRef.resume();
+  }catch(e){}
+
+  if(studyRunning){
+    studyRunning = false;
+    clearInterval(studyInterval);
+    syncStudyClockUI(false);
+    return;
+  }
+  stopStudyAlarm();
+  if(studyRemSec <= 0){ studyRemSec = customTotalSec; firedCountStep = 0; }
+  studyRunning = true;
+  syncStudyClockUI(false);
+  studyInterval = setInterval(function(){
+    studyRemSec = Math.max(0, studyRemSec - 1);
+    if(el("studyCountdown")) el("studyCountdown").innerText = fmtHMS(studyRemSec);
+    var expected = Math.min(targetCountTimes, Math.floor((customTotalSec - studyRemSec) / stepSecInterval));
+    if(expected > firedCountStep){
+      firedCountStep = expected;
+      syncStudyClockUI(false);
+      speakRemainingNow();
+    }
+    if(studyRemSec <= 0){
+      studyRunning = false;
+      clearInterval(studyInterval);
+      firedCountStep = targetCountTimes;
+      syncStudyClockUI(false);
+      speakRemainingNow();
+    }
+  }, 1000);
+}
+function nextStudySubject(keepRunning){
+  studySubIdx = (studySubIdx + 1) % P.length;
+  studyRemSec = customTotalSec;
+  firedCountStep = 0;
+  if(!keepRunning){ studyRunning = false; clearInterval(studyInterval); }
+  syncStudyClockUI(true);
+  speakRemainingNow();
+}
+function resetStudyTimer(){
+  studyRunning = false;
+  clearInterval(studyInterval);
+  studyRemSec = customTotalSec;
+  firedCountStep = 0;
+  stopStudyAlarm();
+  syncStudyClockUI(false);
+}
+function stopStudyAlarm(){
+  alarmIsRinging = false;
+  clearInterval(alarmBeepTimer);
+  try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){}
+  if(el("alarmAlertBox")) el("alarmAlertBox").classList.add("hidden");
+  drawP();
+}
+
+function syncMtCustomTime(){
+  var hr = Math.max(0, Math.min(24, parseInt(el("mtSetHr") && el("mtSetHr").value, 10) || 0));
+  var mn = Math.max(0, Math.min(59, parseInt(el("mtSetMin") && el("mtSetMin").value, 10) || 0));
+  var sc = Math.max(0, Math.min(59, parseInt(el("mtSetSec") && el("mtSetSec").value, 10) || 0));
+  mtCustomTotalSec = Math.max(1, hr*3600 + mn*60 + sc);
+  if(!mtTimerRunning){
+    mtRemSec = mtCustomTotalSec;
+    if(el("mtCountdownDisplay")) el("mtCountdownDisplay").innerText = fmtHMS(mtRemSec);
+    if(el("mtTimerStatusLbl")) el("mtTimerStatusLbl").innerText = "প্রস্তুত";
+  }
+}
+
+function toggleMtCountdown(){
+  if(mtTimerRunning){
+    mtTimerRunning = false;
+    clearInterval(mtTimerInterval);
+    if(el("mtTimerStartBtn")) el("mtTimerStartBtn").innerText = "▶ কাউন্ট শুরু";
+    if(el("mtTimerStatusLbl")) el("mtTimerStatusLbl").innerText = "বিরতিতে আছে";
+    return;
+  }
+  if(mtRemSec <= 0) mtRemSec = mtCustomTotalSec;
+  mtTimerRunning = true;
+  if(el("mtTimerStartBtn")) el("mtTimerStartBtn").innerText = "⏸ বিরতি";
+  if(el("mtTimerStatusLbl")) el("mtTimerStatusLbl").innerText = "কাউন্ট চলছে...";
+  mtTimerInterval = setInterval(function(){
+    mtRemSec = Math.max(0, mtRemSec - 1);
+    if(el("mtCountdownDisplay")) el("mtCountdownDisplay").innerText = fmtHMS(mtRemSec);
+    if(mtRemSec <= 0){
+      mtTimerRunning = false;
+      clearInterval(mtTimerInterval);
+      if(el("mtTimerStartBtn")) el("mtTimerStartBtn").innerText = "▶ কাউন্ট শুরু";
+      if(el("mtTimerStatusLbl")) el("mtTimerStatusLbl").innerText = "সময় শেষ!";
+      speakSelectedVoice("মডেল টেস্টের নির্ধারিত সময় শেষ হয়েছে।");
+    }
+  }, 1000);
+}
+
+function resetMtCountdown(){
+  mtTimerRunning = false;
+  clearInterval(mtTimerInterval);
+  syncMtCustomTime();
+  if(el("mtTimerStartBtn")) el("mtTimerStartBtn").innerText = "▶ কাউন্ট শুরু";
+  if(el("mtTimerStatusLbl")) el("mtTimerStatusLbl").innerText = "রিসেট হয়েছে";
+}
+
+function getCountsSummary(){
+  var mcqTotal = 0, cqTotal = 0, kaTotal = 0, khaTotal = 0;
+  for(var i = 0; i < db.length; i++){
+    var item = db[i];
+    if(!item) continue;
+    if(item.t === "MCQ") mcqTotal += 1;
+    else if(item.t === "CQ") cqTotal += 1;
+    if(item.kaImg) kaTotal += 1;
+    if(item.khaImg) khaTotal += 1;
+  }
+  return { mcq: mcqTotal, cq: cqTotal, ka: kaTotal, kha: khaTotal };
+}
+
+function drawCircle(pct, r, w){
+  var box = el("topBox"); if(!box) return;
+  box.classList.remove("hidden");
+  var last = (st && st[0]) ? st[0] : {};
+  var rc = (typeof r === "number") ? r : (Number(last.r) || 0);
+  var wc = (typeof w === "number") ? w : (Number(last.w) || 0);
+  var pVal = (typeof pct === "number") ? pct : (Number(last.pct) || 0);
+  var deg = Math.min(360, Math.max(0, Math.round(pVal * 3.6)));
+  var c = getCountsSummary();
+
+  box.innerHTML =
+    '<div class="top-summary-row">'+
+      '<div class="circle" style="background:conic-gradient(#16a34a 0deg '+deg+'deg,#06b6d4 '+deg+'deg 360deg)">'+
+        '<div class="c-in">'+
+          '<div class="c-pct">'+toBanglaDigits(pVal)+'%</div>'+
+          '<div class="c-stat">✖ ভুল: '+toBanglaDigits(wc)+'</div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="top-h1-panel">'+
+        '<h1 class="top-h1-main">MCQ: '+toBanglaDigits(c.mcq)+' | CQ: '+toBanglaDigits(c.cq)+'</h1>'+
+        '<h1 class="top-h1-sub">ক: '+toBanglaDigits(c.ka)+' | খ: '+toBanglaDigits(c.kha)+' | ✔ সঠিক: '+toBanglaDigits(rc)+'</h1>'+
+      '</div>'+
+    '</div>';
+}
+
+function go(n){
+  [1,2,3,4,5].forEach(function(k){
+    var tEl = el("b"+k), vEl = el("v"+k);
+    var extraCls = k === 4 ? " mt-tab" : (k === 5 ? " rev-tab" : "");
+    if(tEl) tEl.className = "tab" + extraCls + (n===k?" on":"");
+    if(vEl) vEl.className = "box" + (n===k?"":" hidden");
+  });
+  try{ window.scrollTo(0, 0); }catch(e){}
+  if(n===1){
+    lastDrawKey=""; drawP(); drawCircle();
+    syncLockedImgView(); syncCqImgViews(); syncSubKaKhaViews(); syncRevDraftView(); showSubKaKhaSaved(); syncHideHubState();
+  }
+  if(n===2){ fillP(el("exP")); loadC(); }
+  if(n===3){
+    fillP(el("alP"));
+    alListLimit = 5;
+    if(el("storageStatusNote")) el("storageStatusNote").innerText = lastStorageMsg || ("মোট সংরক্ষিত প্রশ্ন: " + db.length + "টি");
+    showAl();
+  }
+  if(n===4){ fillP(el("mtP")); loadMtC(); syncMtAnsSsView(); renderModelTestUI(); }
+  if(n===5){
+    var rp = el("revFilterP");
+    if(rp){
+      rp.innerHTML = '<option value="ALL">সব ১৩টি পত্র</option>' +
+        P.map(function(x){ return '<option value="'+esc(x[0])+'">'+esc(x[0])+'</option>'; }).join("");
+    }
+    renderAllSubjectsRevision();
+  }
+}
+
+function drawP(){
+  if(el("cnt")) el("cnt").innerText = db.length;
+  var v1 = el("v1"); if(v1) v1.classList.remove("hidden");
+  var grid = el("pGrid"); if(!grid) return;
+  var activeName = (P[studySubIdx] && P[studySubIdx][0]) || "";
+  var counts = P.map(function(){ return 0; });
+  for(var k = 0; k < db.length; k++){
+    var qSub = db[k] && db[k].p;
+    for(var pIdx = 0; pIdx < P.length; pIdx++){
+      if(P[pIdx][0] === qSub){ counts[pIdx] += 1; break; }
+    }
+  }
+  var sig = studySubIdx + "|" + (alarmIsRinging?1:0) + "|" + counts.join(",");
+  if(sig === lastDrawKey && grid.children.length === P.length) return;
+  lastDrawKey = sig;
+
+  var list = P.map(function(x, i){ return {x:x, i:i, c:counts[i]}; });
+  list.sort(function(a,b){
+    if(a.i===studySubIdx) return -1;
+    if(b.i===studySubIdx) return 1;
+    return a.i - b.i;
+  });
+
+  grid.innerHTML = list.map(function(item){
+    var x = item.x, i = item.i, c = item.c;
+    var isCur = x[0] === activeName;
+    var cls = isCur ? (alarmIsRinging ? "ring-sub-card" : "active-sub-card") : "";
+    return '<div class="card '+cls+'">'+
+      '<b style="color:'+x[1]+'">'+esc(x[0])+'</b>'+
+      (isCur ? '<div style="font-size:11px;font-weight:bold;color:'+(alarmIsRinging?'#dc2626':'#1d4ed8')+'">'+(alarmIsRinging?'🔔 এখন এই সাবজেক্ট বলছে':'▶ সবার প্রথমে / চালু')+'</div>' : '')+
+      '<div>প্রশ্ন: '+c+'</div>'+
+      '<button type="button" class="btn" style="background:'+x[1]+';width:100%;margin-top:6px" onclick="openP('+i+')">খুলুন</button>'+
+    '</div>';
+  }).join("");
+}
+
+function openP(i){
+  cur = P[i][0];
+  pListLimit = 5;
+  if(el("pTitle")) el("pTitle").innerText = cur;
+  if(el("ed")) el("ed").className = "box";
+  syncLockedImgView();
+  syncCqImgViews();
+  syncSubKaKhaViews();
+  syncRevDraftView();
+  renderImgMcqQueue();
+  showSubKaKhaSaved();
+  showPList();
+  syncHideHubState();
+}
+function closeEd(){ cur=""; if(el("ed")) el("ed").className="box hidden"; }
+
+function readCompactImage(file, cb, statusId){
+  if(!file) return;
+  var stEl = statusId ? el(statusId) : el("ssStatusText");
+  if(stEl) stEl.innerText = "⏳ হাই-রেজুলেশন স্ক্রিনশট লোড হচ্ছে...";
+
+  var doneCalled = false;
+  function finishOnce(resultUrl, label){
+    if(doneCalled) return;
+    doneCalled = true;
+    if(stEl) stEl.innerText = label || "✅ হাই-রেজুলেশন স্ক্রিনশট যুক্ত হয়েছে";
+    cb(resultUrl);
+  }
+
+  try{
+    var rd = new FileReader();
+    rd.onload = function(ev){
+      var src = ev && ev.target ? ev.target.result : "";
+      if(!src){
+        finishOnce("", "⚠️ ছবি পড়া যায়নি, অন্য ছবি চেষ্টা করুন।");
+        return;
+      }
+      var img = new Image();
+      var fallbackTimer = setTimeout(function(){
+        finishOnce(src, "✅ হাই-রেজুলেশন স্ক্রিনশট যুক্ত হয়েছে");
+      }, 2000);
+
+      img.onload = function(){
+        clearTimeout(fallbackTimer);
+        try{
+          var maxDim = 1920;
+          var w = img.naturalWidth || img.width || 400;
+          var h = img.naturalHeight || img.height || 300;
+          if(w > maxDim || h > maxDim){
+            if(w >= h){ h = Math.max(1, Math.round(h * (maxDim / w))); w = maxDim; }
+            else{ w = Math.max(1, Math.round(w * (maxDim / h))); h = maxDim; }
+          }
+          var cv = document.createElement("canvas");
+          cv.width = w; cv.height = h;
+          var ctx = cv.getContext("2d");
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          var outData = cv.toDataURL("image/jpeg", 0.95);
+          finishOnce(outData, "✅ হাই-রেজুলেশন যুক্ত হয়েছে (" + w + "×" + h + ")");
+        }catch(e){
+          finishOnce(src, "✅ হাই-রেজুলেশন স্ক্রিনশট যুক্ত হয়েছে");
+        }
+      };
+      img.onerror = function(){
+        clearTimeout(fallbackTimer);
+        finishOnce(src, "✅ হাই-রেজুলেশন স্ক্রিনশট যুক্ত হয়েছে");
+      };
+      img.src = src;
+    };
+    rd.onerror = function(){
+      finishOnce("", "⚠️ ছবি পড়তে সমস্যা হয়েছে।");
+    };
+    rd.readAsDataURL(file);
+  }catch(e){
+    finishOnce("", "⚠️ ব্রাউজার ফাইল পড়তে পারছে না।");
+  }
+}
+
+function getImageByKey(key){
+  if(key === "LOCKED_MCQ") return lockedImg;
+  if(key === "CQ_Q") return cqQImgData;
+  if(key === "CQ_A") return cqAImgData;
+  if(key === "REV_DRAFT") return revDraftImgData;
+  if(key === "SUB_KA") return subKaImgData;
+  if(key === "SUB_KA_A") return subKaAnsImgData;
+  if(key === "SUB_KHA") return subKhaImgData;
+  if(key === "SUB_KHA_A") return subKhaAnsImgData;
+  if(key === "MT_ANS") return mtAnswerSsData;
+  return "";
+}
+
+function openZoomViewerByKey(key){
+  var src = getImageByKey(key);
+  if(src) openZoomViewer(src);
+}
+
+function toggleDraftKaKhaLock(){
+  draftKaKhaLocked = !draftKaKhaLocked;
+  saveDraftImages();
+  syncSubKaKhaViews();
+}
+function toggleDraftCqLock(){
+  draftCqLocked = !draftCqLocked;
+  saveDraftImages();
+  syncCqImgViews();
+}
+function toggleSavedItemLock(id){
+  for(var i = 0; i < db.length; i++){
+    if(db[i] && db[i].id === id){
+      db[i].locked = !db[i].locked;
+      break;
+    }
+  }
+  saveList(QK, db);
+  showSubKaKhaSaved();
+  showPList();
+  showAl();
+  if(el("v5") && !el("v5").classList.contains("hidden")) renderAllSubjectsRevision();
+}
+
+function pickRevImage(inp){
+  var f = inp && inp.files && inp.files[0];
+  if(!f) return;
+  readCompactImage(f, function(dataUrl){
+    if(!dataUrl) return;
+    revDraftImgData = dataUrl;
+    saveDraftImages();
+    syncRevDraftView();
+  }, "revLiveStatus");
+}
+function clearRevDraft(){
+  revDraftImgData = "";
+  saveDraftImages();
+  syncRevDraftView();
+}
+function syncRevDraftView(){
+  var w = el("revDraftWrap"), p = el("revDraftPrev");
+  if(!w || !p) return;
+  if(revDraftImgData){ p.src = revDraftImgData; w.classList.remove("hidden"); }
+  else { p.src = ""; w.classList.add("hidden"); }
+}
+function saveRevScreenshot(){
+  if(!cur) return alert("আগে একটি সাবজেক্ট খুলুন।");
+  if(!revDraftImgData) return alert("আগে রিভাইস স্ক্রিনশট সিলেক্ট করুন।");
+  var chap = ((el("revChapInput") && el("revChapInput").value) || "").trim() || "রিভাইস নোট";
+  db.unshift({
+    id: nextUid(),
+    p: cur,
+    t: "REV",
+    c: chap,
+    q: cur + " — রিভাইস স্ক্রিনশট",
+    revImg: revDraftImgData,
+    locked: false
+  });
+  revDraftImgData = "";
+  if(el("revChapInput")) el("revChapInput").value = "";
+  if(el("revLiveStatus")) el("revLiveStatus").innerText = "";
+  saveDraftImages();
+  syncRevDraftView();
+  saveList(QK, db);
+  lastDrawKey = "";
+  drawP();
+  showPList();
+  alert("✅ রিভাইস স্ক্রিনশট সেভ হয়েছে! উপরের 'রিভাইস' ট্যাবে দেখতে পারবেন।");
+}
+
+function renderAllSubjectsRevision(){
+  var box = el("revAllSubjectsList");
+  if(!box) return;
+  var pFilt = (el("revFilterP") && el("revFilterP").value) || "ALL";
+  var kFilt = (el("revFilterKind") && el("revFilterKind").value) || "ALL";
+
+  var html = "";
+  var totalFound = 0;
+
+  P.forEach(function(sub){
+    var subName = sub[0];
+    var subColor = sub[1];
+    if(pFilt !== "ALL" && pFilt !== subName) return;
+
+    var items = db.filter(function(item){
+      if(!item || item.p !== subName) return false;
+      var hasRev = !!item.revImg;
+      var hasKaKha = !!(item.kaImg || item.kaAnsImg || item.khaImg || item.khaAnsImg);
+      var hasCqMcq = !!(item.img || item.qImg || item.aImg);
+      if(kFilt === "REV_ONLY") return hasRev;
+      if(kFilt === "KA_KHA") return hasKaKha;
+      if(kFilt === "CQ_MCQ") return hasCqMcq;
+      return hasRev || hasKaKha || hasCqMcq;
+    });
+
+    if(!items.length) return;
+    totalFound += items.length;
+
+    var cardsHtml = items.map(function(it){
+      var imgs = "";
+      if(it.revImg) imgs += '<div style="margin-top:6px"><span class="badge b-rev">রিভাইস</span><div style="margin-top:4px"><img src="'+it.revImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:190px;border-radius:8px;border:1px solid #6ee7b7"></div></div>';
+      if(it.kaImg) imgs += '<div class="qa-stack-block"><b style="color:#0369a1;font-size:12px">ক প্রশ্ন</b><div style="margin-top:4px"><img src="'+it.kaImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:170px;border-radius:6px"></div></div>';
+      if(it.kaAnsImg) imgs += '<div class="qa-stack-block"><b style="color:#0f766e;font-size:12px">ক উত্তর</b><div style="margin-top:4px"><img src="'+it.kaAnsImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:170px;border-radius:6px"></div></div>';
+      if(it.khaImg) imgs += '<div class="qa-stack-block"><b style="color:#0369a1;font-size:12px">খ প্রশ্ন</b><div style="margin-top:4px"><img src="'+it.khaImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:170px;border-radius:6px"></div></div>';
+      if(it.khaAnsImg) imgs += '<div class="qa-stack-block"><b style="color:#0f766e;font-size:12px">খ উত্তর</b><div style="margin-top:4px"><img src="'+it.khaAnsImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:170px;border-radius:6px"></div></div>';
+      if(it.qImg) imgs += '<div style="margin-top:6px"><span class="badge b-cq">CQ প্রশ্ন</span><div style="margin-top:4px"><img src="'+it.qImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:170px;border-radius:6px"></div></div>';
+      if(it.aImg) imgs += '<div style="margin-top:6px"><span class="badge b-cq">CQ উত্তর</span><div style="margin-top:4px"><img src="'+it.aImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:170px;border-radius:6px"></div></div>';
+      if(it.img) imgs += '<div style="margin-top:6px"><span class="badge b-mcq">MCQ</span><div style="margin-top:4px"><img src="'+it.img+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:170px;border-radius:6px"></div></div>';
+
+      return '<div class="card" style="background:#ffffff;margin-top:8px">'+
+        '<div class="card-top"><b>'+esc(it.c || "সাধারণ")+'</b><span style="font-size:11px;color:#64748b">'+esc(it.q || "")+'</span></div>'+
+        imgs+
+      '</div>';
+    }).join("");
+
+    html += '<div class="card" style="border-left:5px solid '+subColor+';margin-top:12px">'+
+      '<div class="card-top"><b style="color:'+subColor+';font-size:15px">'+esc(subName)+'</b><span class="badge b-rev">'+toBanglaDigits(items.length)+'টি আইটেম</span></div>'+
+      cardsHtml+
+    '</div>';
+  });
+
+  if(!totalFound){
+    box.innerHTML = '<div class="card" style="text-align:center;color:#64748b;margin-top:10px">এই ফিল্টারে কোনো রিভাইস বা স্ক্রিনশট পাওয়া যায়নি। কোনো সাবজেক্ট খুলে নিচে "রিভাইস স্ক্রিনশট ঘর" বা "ক ও খ স্ক্রিনশট" থেকে ছবি সেভ করুন।</div>';
+  } else {
+    box.innerHTML = html;
+  }
+}
+
+function pickSubKaKhaImg(inp, slot){
+  if(draftKaKhaLocked){
+    if(confirm("🔒 ক/খ ঘর লক করা আছে। নতুন স্ক্রিনশট নিতে আনলক করবেন?")){
+      draftKaKhaLocked = false;
+      syncSubKaKhaViews();
+    } else {
+      return;
+    }
+  }
+  var f = inp && inp.files && inp.files[0];
+  if(!f) return;
+  readCompactImage(f, function(dataUrl){
+    if(!dataUrl) return;
+    if(slot === "KA_Q") subKaImgData = dataUrl;
+    else if(slot === "KA_A") subKaAnsImgData = dataUrl;
+    else if(slot === "KHA_Q") subKhaImgData = dataUrl;
+    else if(slot === "KHA_A") subKhaAnsImgData = dataUrl;
+    saveDraftImages();
+    syncSubKaKhaViews();
+  }, "kaKhaLiveStatus");
+}
+
+function clearSubKaKhaImg(slot){
+  if(draftKaKhaLocked) return alert("🔒 এই স্ক্রিনশট লক করা আছে! মুছতে চাইলে আগে '🔓 আনলক' করুন।");
+  if(slot === "KA_Q") subKaImgData = "";
+  else if(slot === "KA_A") subKaAnsImgData = "";
+  else if(slot === "KHA_Q") subKhaImgData = "";
+  else if(slot === "KHA_A") subKhaAnsImgData = "";
+  saveDraftImages();
+  syncSubKaKhaViews();
+}
+
+function syncSubKaKhaViews(){
+  var map = [
+    ["subKaImgWrap", "subKaImgPrev", subKaImgData],
+    ["subKaAnsWrap", "subKaAnsPrev", subKaAnsImgData],
+    ["subKhaImgWrap", "subKhaImgPrev", subKhaImgData],
+    ["subKhaAnsWrap", "subKhaAnsPrev", subKhaAnsImgData]
+  ];
+  map.forEach(function(item){
+    var w = el(item[0]), p = el(item[1]), val = item[2];
+    if(w && p){
+      if(val){ p.src = val; w.classList.remove("hidden"); }
+      else { p.src = ""; w.classList.add("hidden"); }
+    }
+  });
+  var lockBtn = el("lockDraftKaKhaBtn");
+  if(lockBtn){
+    lockBtn.innerText = draftKaKhaLocked ? "🔓 লক খোলা (আনলক)" : "🔒 একবারে লক করুন";
+    lockBtn.className = "btn " + (draftKaKhaLocked ? "dk" : "o");
+  }
+  ["delDraftKaQBtn","delDraftKaABtn","delDraftKhaQBtn","delDraftKhaABtn"].forEach(function(id){
+    var b = el(id);
+    if(b) b.style.display = draftKaKhaLocked ? "none" : "inline-block";
+  });
+}
+
+function saveSubKaKhaPair(){
+  if(!cur) return alert("আগে একটি সাবজেক্ট খুলুন।");
+  if(!subKaImgData && !subKaAnsImgData && !subKhaImgData && !subKhaAnsImgData){
+    return alert("অন্তত একটি প্রশ্ন বা উত্তরের স্ক্রিনশট দিন।");
+  }
+  var chap = ((el("subKaKhaChap") && el("subKaKhaChap").value) || "").trim() || "প্রশ্ন ও উত্তর সেট";
+  db.unshift({
+    id: nextUid(),
+    p: cur,
+    t: "SUB_KAKHA",
+    c: chap,
+    q: cur + " — ক ও খ প্রশ্ন-উত্তর সেট",
+    kaImg: subKaImgData || "",
+    kaAnsImg: subKaAnsImgData || "",
+    khaImg: subKhaImgData || "",
+    khaAnsImg: subKhaAnsImgData || "",
+    locked: true
+  });
+  subKaImgData = "";
+  subKaAnsImgData = "";
+  subKhaImgData = "";
+  subKhaAnsImgData = "";
+  draftKaKhaLocked = false;
+  if(el("subKaKhaChap")) el("subKaKhaChap").value = "";
+  if(el("kaKhaLiveStatus")) el("kaKhaLiveStatus").innerText = "";
+  saveDraftImages();
+  syncSubKaKhaViews();
+  saveList(QK, db);
+  lastDrawKey = "";
+  drawP();
+  drawCircle();
+  showSubKaKhaSaved();
+  showPList();
+  alert("🔒 এই সেটটি স্থায়ীভাবে সেভ ও লক হয়ে গেছে!");
+}
+
+function showSubKaKhaSaved(){
+  var box = el("subKaKhaSavedList");
+  if(!box || !cur) return;
+  var items = db.filter(function(x){ return x.p === cur && x.t === "SUB_KAKHA"; });
+  if(!items.length){
+    box.innerHTML = '<div style="font-size:12px;color:#475569;margin-top:4px">এই সাবজেক্টে এখনো প্রশ্ন/উত্তরের স্ক্রিনশট সেভ করা হয়নি।</div>';
+    return;
+  }
+  box.innerHTML = '<div style="font-size:12px;font-weight:bold;color:#0369a1;margin-bottom:4px">স্থায়ীভাবে সেভ ও লক করা সেটসমূহ ('+toBanglaDigits(items.length)+'টি):</div>' +
+    items.map(function(it, idx){
+      var isLocked = it.locked !== false;
+      var kaBlock = (it.kaImg || it.kaAnsImg)
+        ? '<div class="qa-stack-block">'+
+            (it.kaImg ? '<div><b style="color:#0369a1;font-size:13px">ক প্রশ্ন</b><div style="margin-top:4px"><img src="'+it.kaImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:160px;border-radius:6px"></div></div>' : '')+
+            (it.kaAnsImg ? '<div class="qa-sub-ans-box"><b style="color:#0f766e;font-size:13px">ক উত্তর</b><div style="margin-top:4px"><img src="'+it.kaAnsImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:160px;border-radius:6px"></div></div>' : '')+
+          '</div>'
+        : '';
+      var khaBlock = (it.khaImg || it.khaAnsImg)
+        ? '<div class="qa-stack-block">'+
+            (it.khaImg ? '<div><b style="color:#0369a1;font-size:13px">খ প্রশ্ন</b><div style="margin-top:4px"><img src="'+it.khaImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:160px;border-radius:6px"></div></div>' : '')+
+            (it.khaAnsImg ? '<div class="qa-sub-ans-box"><b style="color:#0f766e;font-size:13px">খ উত্তর</b><div style="margin-top:4px"><img src="'+it.khaAnsImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:160px;border-radius:6px"></div></div>' : '')+
+          '</div>'
+        : '';
+      return '<div class="card" style="background:#ffffff;margin-top:6px">'+
+        '<div class="card-top">'+
+          '<div><span class="badge b-sub">সেট #'+(items.length - idx)+'</span><b>'+esc(it.c || "সেট")+'</b> '+(isLocked?'<span class="lock-tag">🔒 লকড</span>':'')+'</div>'+
+          '<div style="display:flex;gap:4px">'+
+            '<button type="button" class="btn '+(isLocked?'dk':'o')+'" style="padding:3px 8px;font-size:11px" onclick="toggleSavedItemLock(\''+esc(it.id)+'\')">'+(isLocked?'🔓 আনলক':'🔒 লক')+'</button>'+
+            (isLocked ? '' : '<button type="button" class="btn r" style="padding:3px 8px;font-size:11px" onclick="deleteQuestionById(\''+esc(it.id)+'\')">মুছুন</button>')+
+          '</div>'+
+        '</div>'+
+        kaBlock + khaBlock +
+      '</div>';
+    }).join("");
+}
+
+function openCropperForTarget(targetType){
+  var srcUrl = getImageByKey(targetType);
+  if(!srcUrl) return alert("আগে একটি ছবি সিলেক্ট করুন।");
+
+  cropTargetType = targetType;
+  var modal = el("cropModal");
+  modal.classList.remove("hidden");
+
+  cropSourceImg = new Image();
+  cropSourceImg.onload = function(){
+    setupCropCanvas();
+  };
+  cropSourceImg.src = srcUrl;
+}
+
+function setupCropCanvas(){
+  var wrap = el("cropStageWrap");
+  var cv = el("cropCanvas");
+  if(!wrap || !cv || !cropSourceImg.naturalWidth) return;
+
+  var maxW = Math.max(240, wrap.clientWidth - 12);
+  var maxH = Math.max(220, wrap.clientHeight - 12);
+  cv.width = maxW;
+  cv.height = maxH;
+
+  var iw = cropSourceImg.naturalWidth;
+  var ih = cropSourceImg.naturalHeight;
+  var scale = Math.min(maxW / iw, maxH / ih);
+  cropDisplayW = Math.max(1, Math.round(iw * scale));
+  cropDisplayH = Math.max(1, Math.round(ih * scale));
+  cropOffsetX = Math.round((maxW - cropDisplayW) / 2);
+  cropOffsetY = Math.round((maxH - cropDisplayH) / 2);
+
+  resetCropBox();
+}
+
+function resetCropBox(){
+  var padX = Math.round(cropDisplayW * 0.08);
+  var padY = Math.round(cropDisplayH * 0.08);
+  cropRect = {
+    x: cropOffsetX + padX,
+    y: cropOffsetY + padY,
+    w: Math.max(20, cropDisplayW - padX * 2),
+    h: Math.max(20, cropDisplayH - padY * 2)
+  };
+  drawCropOverlay();
+}
+
+function selectFullImageCrop(){
+  cropRect = {
+    x: cropOffsetX,
+    y: cropOffsetY,
+    w: cropDisplayW,
+    h: cropDisplayH
+  };
+  drawCropOverlay();
+}
+
+function drawCropOverlay(){
+  var cv = el("cropCanvas");
+  if(!cv) return;
+  var ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.drawImage(cropSourceImg, cropOffsetX, cropOffsetY, cropDisplayW, cropDisplayH);
+
+  ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
+  ctx.fillRect(cropOffsetX, cropOffsetY, cropDisplayW, Math.max(0, cropRect.y - cropOffsetY));
+  ctx.fillRect(cropOffsetX, cropRect.y + cropRect.h, cropDisplayW, Math.max(0, (cropOffsetY + cropDisplayH) - (cropRect.y + cropRect.h)));
+  ctx.fillRect(cropOffsetX, cropRect.y, Math.max(0, cropRect.x - cropOffsetX), cropRect.h);
+  ctx.fillRect(cropRect.x + cropRect.w, cropRect.y, Math.max(0, (cropOffsetX + cropDisplayW) - (cropRect.x + cropRect.w)), cropRect.h);
+
+  ctx.strokeStyle = "#22d3ee";
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+}
+
+function getCanvasPointerPos(evt){
+  var cv = el("cropCanvas");
+  var rect = cv.getBoundingClientRect();
+  var pt = (evt.touches && evt.touches[0]) ? evt.touches[0] : ((evt.changedTouches && evt.changedTouches[0]) ? evt.changedTouches[0] : evt);
+  var px = (pt.clientX - rect.left) * (cv.width / rect.width);
+  var py = (pt.clientY - rect.top) * (cv.height / rect.height);
+  px = Math.max(cropOffsetX, Math.min(cropOffsetX + cropDisplayW, px));
+  py = Math.max(cropOffsetY, Math.min(cropOffsetY + cropDisplayH, py));
+  return { x: px, y: py };
+}
+
+function onCropDown(evt){
+  evt.preventDefault();
+  cropDragging = true;
+  cropStartPt = getCanvasPointerPos(evt);
+  cropRect = { x: cropStartPt.x, y: cropStartPt.y, w: 0, h: 0 };
+  drawCropOverlay();
+}
+
+function onCropMove(evt){
+  if(!cropDragging) return;
+  evt.preventDefault();
+  var curPt = getCanvasPointerPos(evt);
+  cropRect = {
+    x: Math.min(cropStartPt.x, curPt.x),
+    y: Math.min(cropStartPt.y, curPt.y),
+    w: Math.abs(curPt.x - cropStartPt.x),
+    h: Math.abs(curPt.y - cropStartPt.y)
+  };
+  drawCropOverlay();
+}
+
+function onCropUp(evt){
+  if(!cropDragging) return;
+  evt.preventDefault();
+  cropDragging = false;
+  if(cropRect.w < 12 || cropRect.h < 12){
+    resetCropBox();
+  }
+}
+
+function applyCropSelection(){
+  if(!cropSourceImg.naturalWidth || cropDisplayW <= 0 || cropDisplayH <= 0) return;
+  var rx = Math.max(0, Math.min(1, (cropRect.x - cropOffsetX) / cropDisplayW));
+  var ry = Math.max(0, Math.min(1, (cropRect.y - cropOffsetY) / cropDisplayH));
+  var rw = Math.max(0.02, Math.min(1 - rx, cropRect.w / cropDisplayW));
+  var rh = Math.max(0.02, Math.min(1 - ry, cropRect.h / cropDisplayH));
+
+  var sx = Math.round(rx * cropSourceImg.naturalWidth);
+  var sy = Math.round(ry * cropSourceImg.naturalHeight);
+  var sw = Math.max(10, Math.round(rw * cropSourceImg.naturalWidth));
+  var sh = Math.max(10, Math.round(rh * cropSourceImg.naturalHeight));
+
+  var maxDim = 1920;
+  var dw = sw, dh = sh;
+  if(dw > maxDim || dh > maxDim){
+    if(dw >= dh){ dh = Math.max(1, Math.round(dh * (maxDim / dw))); dw = maxDim; }
+    else{ dw = Math.max(1, Math.round(dw * (maxDim / dh))); dh = maxDim; }
+  }
+
+  var outCv = document.createElement("canvas");
+  outCv.width = dw;
+  outCv.height = dh;
+  var ctx = outCv.getContext("2d");
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, dw, dh);
+  ctx.drawImage(cropSourceImg, sx, sy, sw, sh, 0, 0, dw, dh);
+
+  var croppedUrl = outCv.toDataURL("image/jpeg", 0.95);
+  if(cropTargetType === "LOCKED_MCQ"){
+    lockedImg = croppedUrl;
+    syncLockedImgView();
+  } else if(cropTargetType === "CQ_Q"){
+    cqQImgData = croppedUrl;
+    syncCqImgViews();
+  } else if(cropTargetType === "CQ_A"){
+    cqAImgData = croppedUrl;
+    syncCqImgViews();
+  } else if(cropTargetType === "REV_DRAFT"){
+    revDraftImgData = croppedUrl;
+    syncRevDraftView();
+  } else if(cropTargetType === "SUB_KA"){
+    subKaImgData = croppedUrl;
+    syncSubKaKhaViews();
+  } else if(cropTargetType === "SUB_KA_A"){
+    subKaAnsImgData = croppedUrl;
+    syncSubKaKhaViews();
+  } else if(cropTargetType === "SUB_KHA"){
+    subKhaImgData = croppedUrl;
+    syncSubKaKhaViews();
+  } else if(cropTargetType === "SUB_KHA_A"){
+    subKhaAnsImgData = croppedUrl;
+    syncSubKaKhaViews();
+  } else if(cropTargetType === "MT_ANS"){
+    mtAnswerSsData = croppedUrl;
+    syncMtAnsSsView();
+  }
+  saveDraftImages();
+  if(el("ssStatusText")) el("ssStatusText").innerText = "✅ Ultra HD ক্রপ ও সেভ সম্পন্ন (" + dw + "×" + dh + ")";
+  closeCropModal();
+}
+
+function closeCropModal(){
+  cropDragging = false;
+  var m = el("cropModal");
+  if(m) m.classList.add("hidden");
+}
+
+function openZoomViewer(src){
+  if(!src) return;
+  var m = el("zoomModal");
+  var img = el("zoomTargetImg");
+  if(!m || !img) return;
+  img.src = src;
+  m.classList.remove("hidden");
+  resetZoomView();
+}
+function closeZoomModal(){
+  zoomDragging = false;
+  var m = el("zoomModal");
+  if(m) m.classList.add("hidden");
+}
+function applyZoomTransform(){
+  var img = el("zoomTargetImg");
+  var lbl = el("zoomPctLabel");
+  if(img) img.style.transform = "translate(" + zoomPanX + "px, " + zoomPanY + "px) scale(" + zoomScale + ")";
+  if(lbl) lbl.innerText = Math.round(zoomScale * 100) + "%";
+}
+function adjustZoomScale(delta){
+  zoomScale = Math.max(0.5, Math.min(5, Number((zoomScale + delta).toFixed(2))));
+  applyZoomTransform();
+}
+function resetZoomView(){
+  zoomScale = 1;
+  zoomPanX = 0;
+  zoomPanY = 0;
+  applyZoomTransform();
+}
+
+function getClientPt(evt){
+  return (evt.touches && evt.touches[0]) ? evt.touches[0] : ((evt.changedTouches && evt.changedTouches[0]) ? evt.changedTouches[0] : evt);
+}
+function onZoomDown(evt){
+  if(zoomScale <= 1) return;
+  zoomDragging = true;
+  var pt = getClientPt(evt);
+  zoomLastPt = { x: pt.clientX, y: pt.clientY };
+}
+function onZoomMove(evt){
+  if(!zoomDragging) return;
+  evt.preventDefault();
+  var pt = getClientPt(evt);
+  zoomPanX += pt.clientX - zoomLastPt.x;
+  zoomPanY += pt.clientY - zoomLastPt.y;
+  zoomLastPt = { x: pt.clientX, y: pt.clientY };
+  applyZoomTransform();
+}
+function onZoomUp(){ zoomDragging = false; }
+
+function sendLockedImg(inp){
+  var f = inp && inp.files && inp.files[0];
+  if(!f) return;
+  readCompactImage(f, function(dataUrl){
+    if(!dataUrl) return;
+    lockedImg = dataUrl;
+    saveDraftImages();
+    syncLockedImgView();
+  }, "ssStatusText");
+}
+function syncLockedImgView(){
+  var wrap = el("lockedImgWrap");
+  var prev = el("lockedImgPrev");
+  if(!wrap || !prev) return;
+  if(lockedImg){
+    prev.src = lockedImg;
+    wrap.classList.remove("hidden");
+  } else {
+    prev.src = "";
+    wrap.classList.add("hidden");
+  }
+}
+function clearLockedImg(){
+  lockedImg = "";
+  saveDraftImages();
+  syncLockedImgView();
+}
+function addMcqSerialFromImg(){
+  var nextNo = imgMcqQueue.length + 1;
+  imgMcqQueue.push({ no: nextNo, ans: "A" });
+  renderImgMcqQueue();
+}
+function addBulkMcqSerials(forcedCount){
+  var cnt = forcedCount || parseInt(el("customBulkCount") && el("customBulkCount").value, 10) || 10;
+  cnt = Math.max(1, Math.min(100, cnt));
+  var startNo = imgMcqQueue.length + 1;
+  for(var i = 0; i < cnt; i++){
+    imgMcqQueue.push({ no: startNo + i, ans: "A" });
+  }
+  renderImgMcqQueue();
+}
+function toggleMcqLayout(){
+  isGrid30Layout = !isGrid30Layout;
+  var wrap = el("mcqSerialList");
+  var btn = el("layoutToggleBtn");
+  if(wrap) wrap.className = "mcq-list-wrap" + (isGrid30Layout ? " grid30" : "");
+  if(btn) btn.innerText = isGrid30Layout ? "⇄ সাধারণ তালিকা" : "⇄ ৩×১০ গ্রিড";
+}
+function setQueueAns(i, code){
+  if(imgMcqQueue[i]){
+    imgMcqQueue[i].ans = code;
+    renderImgMcqQueue();
+  }
+}
+function setAllQueueAns(code){
+  for(var i = 0; i < imgMcqQueue.length; i++) imgMcqQueue[i].ans = code;
+  renderImgMcqQueue();
+}
+function removeQueueItem(i){
+  imgMcqQueue.splice(i, 1);
+  imgMcqQueue.forEach(function(it, idx){ it.no = idx + 1; });
+  renderImgMcqQueue();
+}
+function renderImgMcqQueue(){
+  var listEl = el("mcqSerialList");
+  var barEl = el("quickAllAnsBar");
+  if(!listEl) return;
+  if(!imgMcqQueue.length){
+    listEl.innerHTML = "";
+    if(barEl) barEl.classList.add("hidden");
+    return;
+  }
+  if(barEl) barEl.classList.remove("hidden");
+  listEl.innerHTML = imgMcqQueue.map(function(item, i){
+    var btns = ["A","B","C","D"].map(function(k){
+      var sel = item.ans === k ? " sel" : "";
+      return '<button type="button" class="ans-btn'+sel+'" onclick="setQueueAns('+i+',\''+k+'\')">'+BN[k]+'</button>';
+    }).join("");
+    return '<div class="card">'+
+      '<div class="card-top"><b>প্রশ্ন #' + toBanglaDigits(item.no) + '</b>'+
+      '<button type="button" class="btn r" style="padding:2px 7px;font-size:11px" onclick="removeQueueItem('+i+')">✕</button></div>'+
+      '<div class="ans-grp">' + btns + '</div>'+
+    '</div>';
+  }).join("");
+}
+function saveAllImgMcqs(){
+  if(!cur) return alert("আগে একটি পত্র খুলুন।");
+  if(!imgMcqQueue.length) return alert("আগে সিরিয়াল MCQ যোগ করুন।");
+  var chap = ((el("mcqImgChap") && el("mcqImgChap").value) || "").trim() || "সাধারণ";
+  var sharedImg = lockedImg || "";
+  imgMcqQueue.forEach(function(item){
+    db.unshift({
+      id: nextUid(),
+      p: cur,
+      t: "MCQ",
+      c: chap,
+      q: "স্ক্রিনশট MCQ #" + item.no,
+      o: { A: "ক", B: "খ", C: "গ", D: "ঘ" },
+      ans: item.ans,
+      img: sharedImg,
+      locked: false
+    });
+  });
+  imgMcqQueue = [];
+  renderImgMcqQueue();
+  saveList(QK, db);
+  lastDrawKey = "";
+  drawP();
+  drawCircle();
+  showPList();
+  alert("✅ স্ক্রিনশট MCQ গুলো স্থায়ীভাবে সেভ হয়েছে!");
+}
+
+function pickCqImage(inp, side){
+  if(draftCqLocked){
+    if(confirm("🔒 CQ লক করা আছে। নতুন স্ক্রিনশট নিতে আনলক করবেন?")){
+      draftCqLocked = false;
+      syncCqImgViews();
+    } else {
+      return;
+    }
+  }
+  var f = inp && inp.files && inp.files[0];
+  if(!f) return;
+  readCompactImage(f, function(dataUrl){
+    if(!dataUrl) return;
+    if(side === "Q") cqQImgData = dataUrl;
+    else cqAImgData = dataUrl;
+    saveDraftImages();
+    syncCqImgViews();
+  }, "cqLiveStatus");
+}
+function clearCqImage(side){
+  if(draftCqLocked) return alert("🔒 CQ স্ক্রিনশট লক করা আছে! মুছতে চাইলে আগে '🔓 আনলক' করুন।");
+  if(side === "Q") cqQImgData = "";
+  else cqAImgData = "";
+  saveDraftImages();
+  syncCqImgViews();
+}
+function syncCqImgViews(){
+  var qw = el("cqQImgWrap"), qp = el("cqQImgPrev");
+  if(qw && qp){
+    if(cqQImgData){ qp.src = cqQImgData; qw.classList.remove("hidden"); }
+    else { qp.src = ""; qw.classList.add("hidden"); }
+  }
+  var aw = el("cqAImgWrap"), ap = el("cqAImgPrev");
+  if(aw && ap){
+    if(cqAImgData){ ap.src = cqAImgData; aw.classList.remove("hidden"); }
+    else { ap.src = ""; aw.classList.add("hidden"); }
+  }
+  var lockBtn = el("lockDraftCqBtn");
+  if(lockBtn){
+    lockBtn.innerText = draftCqLocked ? "🔓 CQ লক খোলা (আনলক)" : "🔒 CQ ছবি লক করুন";
+    lockBtn.className = "btn " + (draftCqLocked ? "dk" : "o");
+  }
+  ["delDraftCqQBtn","delDraftCqABtn"].forEach(function(id){
+    var b = el(id);
+    if(b) b.style.display = draftCqLocked ? "none" : "inline-block";
+  });
+}
+
+function saveQ(type){
+  if(!cur) return alert("আগে একটি পত্র খুলুন।");
+  if(type === "CQ"){
+    var cChap = ((el("cqC") && el("cqC").value) || "").trim() || "সাধারণ";
+    var qTxt = ((el("cqQ") && el("cqQ").value) || "").trim();
+    var aTxt = ((el("cqA") && el("cqA").value) || "").trim();
+    if(!qTxt && !cqQImgData && !cqAImgData) return alert("CQ প্রশ্ন বা প্রশ্নের/উত্তরের ছবি দিন।");
+    db.unshift({
+      id: nextUid(),
+      p: cur,
+      t: "CQ",
+      c: cChap,
+      q: qTxt || "ছবি সংযুক্ত CQ প্রশ্ন",
+      a: aTxt,
+      qImg: cqQImgData || "",
+      aImg: cqAImgData || "",
+      locked: true
+    });
+    if(el("cqQ")) el("cqQ").value = "";
+    if(el("cqA")) el("cqA").value = "";
+    if(el("cqLiveStatus")) el("cqLiveStatus").innerText = "";
+    cqQImgData = ""; cqAImgData = "";
+    draftCqLocked = false;
+    saveDraftImages();
+    syncCqImgViews();
+  } else {
+    var mChap = ((el("mC") && el("mC").value) || "").trim() || "সাধারণ";
+    var mTxt = ((el("mQ") && el("mQ").value) || "").trim();
+    var o1 = ((el("o1") && el("o1").value) || "").trim() || "ক";
+    var o2 = ((el("o2") && el("o2").value) || "").trim() || "খ";
+    var o3 = ((el("o3") && el("o3").value) || "").trim() || "গ";
+    var o4 = ((el("o4") && el("o4").value) || "").trim() || "ঘ";
+    var ans = (el("ans") && el("ans").value) || "A";
+    if(!mTxt) return alert("MCQ প্রশ্ন লিখুন।");
+    db.unshift({
+      id: nextUid(),
+      p: cur,
+      t: "MCQ",
+      c: mChap,
+      q: mTxt,
+      o: { A: o1, B: o2, C: o3, D: o4 },
+      ans: ans,
+      locked: false
+    });
+    if(el("mQ")) el("mQ").value = "";
+    if(el("o1")) el("o1").value = "";
+    if(el("o2")) el("o2").value = "";
+    if(el("o3")) el("o3").value = "";
+    if(el("o4")) el("o4").value = "";
+  }
+  saveList(QK, db);
+  lastDrawKey = "";
+  drawP();
+  drawCircle();
+  showPList();
+  alert("🔒 প্রশ্ন স্থায়ীভাবে সেভ ও লক হয়েছে!");
+}
+
+function renderQuestionCardHtml(item, withDelete){
+  var isMcq = item.t === "MCQ";
+  var isKaKha = item.t === "SUB_KAKHA";
+  var isRev = item.t === "REV";
+  var isLocked = item.locked === true && (!isMcq || isKaKha);
+  var badge = isMcq
+    ? '<span class="badge b-mcq">MCQ</span>'
+    : (isKaKha ? '<span class="badge b-sub">ক-খ সেট</span>' : (isRev ? '<span class="badge b-rev">রিভাইস</span>' : '<span class="badge b-cq">CQ</span>'));
+  var lockBadge = isLocked ? '<span class="lock-tag">🔒 লকড</span>' : '';
+  var delBtn = "";
+  if(withDelete){
+    if(isLocked){
+      delBtn = '<button type="button" class="btn dk" style="padding:3px 8px;font-size:11px" onclick="toggleSavedItemLock(\''+esc(item.id)+'\')">🔓 আনলক</button>';
+    } else {
+      delBtn = '<div style="display:flex;gap:4px">'+
+        ((!isMcq || isKaKha) ? '<button type="button" class="btn o" style="padding:3px 8px;font-size:11px" onclick="toggleSavedItemLock(\''+esc(item.id)+'\')">🔒 লক</button>' : '')+
+        '<button type="button" class="btn r" style="padding:3px 8px;font-size:11px" onclick="deleteQuestionById(\''+esc(item.id)+'\')">মুছুন</button>'+
+      '</div>';
+    }
+  }
+  var extra = "";
+  if(item.revImg){
+    extra += '<div style="margin-top:6px"><img src="'+item.revImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:170px;border-radius:6px"></div>';
+  }
+  if(item.img){
+    extra += '<div style="margin-top:6px"><img src="'+item.img+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:160px;border-radius:6px"></div>';
+  }
+  if(item.kaImg || item.kaAnsImg){
+    extra += '<div class="qa-stack-block">'+
+      (item.kaImg ? '<div><b style="color:#0369a1;font-size:12px">ক প্রশ্ন</b><div style="margin-top:4px"><img src="'+item.kaImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:150px;border-radius:6px"></div></div>' : '')+
+      (item.kaAnsImg ? '<div class="qa-sub-ans-box"><b style="color:#0f766e;font-size:12px">ক উত্তর</b><div style="margin-top:4px"><img src="'+item.kaAnsImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:150px;border-radius:6px"></div></div>' : '')+
+    '</div>';
+  }
+  if(item.khaImg || item.khaAnsImg){
+    extra += '<div class="qa-stack-block">'+
+      (item.khaImg ? '<div><b style="color:#0369a1;font-size:12px">খ প্রশ্ন</b><div style="margin-top:4px"><img src="'+item.khaImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:150px;border-radius:6px"></div></div>' : '')+
+      (item.khaAnsImg ? '<div class="qa-sub-ans-box"><b style="color:#0f766e;font-size:12px">খ উত্তর</b><div style="margin-top:4px"><img src="'+item.khaAnsImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:150px;border-radius:6px"></div></div>' : '')+
+    '</div>';
+  }
+  if(item.qImg){
+    extra += '<div style="margin-top:6px;font-size:12px;font-weight:bold">প্রশ্নের ছবি:</div><img src="'+item.qImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:160px;border-radius:6px">';
+  }
+  if(isMcq && item.o){
+    extra += '<div style="margin-top:6px;font-size:13px">' +
+      '<div>ক: '+esc(item.o.A)+' | খ: '+esc(item.o.B)+'</div>'+
+      '<div>গ: '+esc(item.o.C)+' | ঘ: '+esc(item.o.D)+'</div>'+
+      '<div style="color:#15803d;font-weight:bold;margin-top:3px">সঠিক উত্তর: '+esc(BN[item.ans] || item.ans)+'</div>'+
+    '</div>';
+  } else if(!isMcq && !isKaKha && !isRev){
+    if(item.a) extra += '<div class="cq-ans"><b>উত্তর:</b> '+esc(item.a)+'</div>';
+    if(item.aImg) extra += '<div style="margin-top:6px;font-size:12px;font-weight:bold">উত্তরের ছবি:</div><img src="'+item.aImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:160px;border-radius:6px">';
+  }
+  return '<div class="card">'+
+    '<div class="card-top"><div>'+badge+'<b>'+esc(item.c || "সাধারণ")+'</b> '+lockBadge+'</div>'+delBtn+'</div>'+
+    '<div style="margin-top:6px;font-weight:bold">'+esc(item.q || "")+'</div>'+
+    extra+
+  '</div>';
+}
+
+function showPList(){
+  var box = el("pList");
+  if(!box || !cur) return;
+  var items = db.filter(function(x){ return x.p === cur; });
+  if(!items.length){
+    box.innerHTML = '<div class="card" style="text-align:center;color:#64748b">এই পত্রে এখনো কোনো প্রশ্ন সেভ করা হয়নি।</div>';
+    return;
+  }
+  var visible = items.slice(0, pListLimit);
+  var moreBtn = items.length > pListLimit
+    ? '<button type="button" class="btn" style="width:100%;margin-top:8px" onclick="pListLimit+=10;showPList()">আরও দেখুন ('+(items.length - pListLimit)+'টি বাকি)</button>'
+    : '';
+  box.innerHTML = visible.map(function(it){ return renderQuestionCardHtml(it, true); }).join("") + moreBtn;
+}
+
+function deleteQuestionById(id){
+  for(var i = 0; i < db.length; i++){
+    if(db[i] && db[i].id === id && db[i].locked === true){
+      return alert("🔒 এই স্ক্রিনশট/প্রশ্ন লক করা আছে! মুছতে চাইলে আগে '🔓 আনলক' করুন।");
+    }
+  }
+  db = db.filter(function(x){ return x.id !== id; });
+  saveList(QK, db);
+  lastDrawKey = "";
+  drawP();
+  drawCircle();
+  showSubKaKhaSaved();
+  showPList();
+  showAl();
+  if(el("v5") && !el("v5").classList.contains("hidden")) renderAllSubjectsRevision();
+}
+
+function fillP(sel){
+  if(!sel) return;
+  sel.innerHTML = P.map(function(x){ return '<option value="'+esc(x[0])+'">'+esc(x[0])+'</option>'; }).join("");
+}
+function resetAlLimitAndShow(){ alListLimit = 5; showAl(); }
+function showAl(){
+  var listBox = el("alList");
+  if(!listBox) return;
+  var pVal = (el("alP") && el("alP").value) || P[0][0];
+  var tVal = (el("alType") && el("alType").value) || "ALL";
+  var items = db.filter(function(x){
+    return x.p === pVal && (tVal === "ALL" || x.t === tVal);
+  });
+  if(!items.length){
+    listBox.innerHTML = '<div class="card" style="text-align:center;color:#64748b">এই ফিল্টারে কোনো প্রশ্ন নেই।</div>';
+    return;
+  }
+  var visible = items.slice(0, alListLimit);
+  var moreBtn = items.length > alListLimit
+    ? '<button type="button" class="btn" style="width:100%;margin-top:8px" onclick="alListLimit+=10;showAl()">আরও দেখুন ('+(items.length - alListLimit)+'টি বাকি)</button>'
+    : '';
+  listBox.innerHTML = visible.map(function(it){ return renderQuestionCardHtml(it, true); }).join("") + moreBtn;
+}
+
+function exportBackup(){
+  try{
+    var payload = JSON.stringify({
+      version: 13,
+      exportedAt: new Date().toISOString(),
+      questions: db,
+      results: st,
+      draftImages: getDraftPayload()
+    }, null, 2);
+    var blob = new Blob([payload], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "hsc-13-3d-locked-backup.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }catch(e){
+    alert("ব্যাকআপ ডাউনলোড করা যায়নি।");
+  }
+}
+function importBackup(inp){
+  var f = inp && inp.files && inp.files[0];
+  if(!f) return;
+  var rd = new FileReader();
+  rd.onload = function(ev){
+    try{
+      var data = JSON.parse(ev.target.result);
+      if(Array.isArray(data.questions)){
+        db = data.questions.map(function(q, i){
+          return Object.assign({ id: q.id || ("imp_" + i + "_" + Date.now()) }, q);
+        });
+        saveList(QK, db);
+      }
+      if(Array.isArray(data.results)){
+        st = data.results;
+        saveList(RK, st);
+      }
+      if(data.draftImages && typeof data.draftImages === "object"){
+        lockedImg = data.draftImages.lockedImg || lockedImg;
+        cqQImgData = data.draftImages.cqQImgData || cqQImgData;
+        cqAImgData = data.draftImages.cqAImgData || cqAImgData;
+        revDraftImgData = data.draftImages.revDraftImgData || revDraftImgData;
+        subKaImgData = data.draftImages.subKaImgData || subKaImgData;
+        subKaAnsImgData = data.draftImages.subKaAnsImgData || subKaAnsImgData;
+        subKhaImgData = data.draftImages.subKhaImgData || subKhaImgData;
+        subKhaAnsImgData = data.draftImages.subKhaAnsImgData || subKhaAnsImgData;
+        if(typeof data.draftImages.draftKaKhaLocked === "boolean") draftKaKhaLocked = data.draftImages.draftKaKhaLocked;
+        if(typeof data.draftImages.draftCqLocked === "boolean") draftCqLocked = data.draftImages.draftCqLocked;
+        mtAnswerSsData = data.draftImages.mtAnswerSsData || mtAnswerSsData;
+        saveDraftImages();
+        syncLockedImgView();
+        syncCqImgViews();
+        syncSubKaKhaViews();
+        syncRevDraftView();
+        syncMtAnsSsView();
+      }
+      lastDrawKey = "";
+      drawP();
+      drawCircle();
+      showSubKaKhaSaved();
+      showAl();
+      alert("✅ ব্যাকআপ রিস্টোর সফল হয়েছে!");
+    }catch(e){
+      alert("সঠিক JSON ব্যাকআপ ফাইল নয়।");
+    }
+  };
+  rd.readAsText(f);
+}
+
+function loadC(){
+  var pSel = el("exP"), cSel = el("exC");
+  if(!pSel || !cSel) return;
+  var pVal = pSel.value;
+  var chaps = [];
+  db.forEach(function(q){
+    if(q.p === pVal && q.c && chaps.indexOf(q.c) === -1) chaps.push(q.c);
+  });
+  cSel.innerHTML = '<option value="ALL">সব অধ্যায়</option>' +
+    chaps.map(function(c){ return '<option value="'+esc(c)+'">'+esc(c)+'</option>'; }).join("");
+}
+
+function startExam(){
+  clearInterval(tm);
+  var pVal = (el("exP") && el("exP").value) || P[0][0];
+  var cVal = (el("exC") && el("exC").value) || "ALL";
+  var tVal = (el("exType") && el("exType").value) || "ALL";
+  var mins = Math.max(1, parseInt(el("exM") && el("exM").value, 10) || 30);
+
+  qList = [];
+  db.forEach(function(q){
+    if(q.p !== pVal) return;
+    if(cVal !== "ALL" && q.c !== cVal) return;
+
+    if(tVal === "MCQ" && q.t === "MCQ"){
+      qList.push(q);
+    } else if(tVal === "CQ" && q.t === "CQ"){
+      qList.push(q);
+    } else if(tVal === "KA"){
+      if(q.t === "SUB_KAKHA" && (q.kaImg || q.kaAnsImg)){
+        qList.push(Object.assign({}, q, { _examMode: "KA", q: (q.c || "সেট") + " — 'ক' প্রশ্ন" }));
+      }
+    } else if(tVal === "KHA"){
+      if(q.t === "SUB_KAKHA" && (q.khaImg || q.khaAnsImg)){
+        qList.push(Object.assign({}, q, { _examMode: "KHA", q: (q.c || "সেট") + " — 'খ' প্রশ্ন" }));
+      }
+    } else if(tVal === "SUB_KAKHA" && q.t === "SUB_KAKHA"){
+      qList.push(Object.assign({}, q, { _examMode: "BOTH" }));
+    } else if(tVal === "ALL"){
+      if(q.t === "MCQ" || q.t === "CQ") qList.push(q);
+      else if(q.t === "SUB_KAKHA"){
+        if(q.kaImg || q.kaAnsImg) qList.push(Object.assign({}, q, { _examMode: "KA", q: (q.c || "সেট") + " — 'ক' প্রশ্ন" }));
+        if(q.khaImg || q.khaAnsImg) qList.push(Object.assign({}, q, { _examMode: "KHA", q: (q.c || "সেট") + " — 'খ' প্রশ্ন" }));
+      }
+    }
+  });
+
+  if(!qList.length){
+    el("exArea").innerHTML = '<div class="card" style="color:#b91c1c;font-weight:bold">এই পত্র/অধ্যায়/ধরনে কোনো প্রশ্ন পাওয়া যায়নি।</div>';
+    return;
+  }
+  idx = 0; rightC = 0; wrongC = 0; done = 0; wrongItems = [];
+  sec = mins * 60;
+  renderExamStep();
+  tm = setInterval(function(){
+    sec -= 1;
+    var tLbl = el("exTimerLbl");
+    if(tLbl) tLbl.innerText = fmtTime(sec);
+    if(sec <= 0){
+      clearInterval(tm);
+      finishExam();
+    }
+  }, 1000);
+}
+
+function renderExamStep(){
+  var area = el("exArea");
+  if(!area) return;
+  if(idx >= qList.length){
+    finishExam();
+    return;
+  }
+  var q = qList[idx];
+  var optsHtml = "";
+
+  if(q.t === "MCQ" && q.o){
+    optsHtml = ["A","B","C","D"].map(function(k){
+      return '<button type="button" class="opt" id="exOpt_'+k+'" onclick="answerExamMcq(\''+k+'\')">'+BN[k]+'. '+esc(q.o[k])+'</button>';
+    }).join("");
+  } else if(q.t === "SUB_KAKHA"){
+    var mode = q._examMode || "BOTH";
+    var qImgs = "";
+    var aImgs = "";
+    if(mode === "KA" || mode === "BOTH"){
+      if(q.kaImg) qImgs += '<div class="qa-stack-block"><b style="color:#0369a1;font-size:13px">ক প্রশ্ন</b><div style="margin-top:4px"><img src="'+q.kaImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:170px;border-radius:6px"></div></div>';
+      if(q.kaAnsImg) aImgs += '<div class="qa-stack-block"><b style="color:#0f766e;font-size:13px">ক উত্তর</b><div style="margin-top:4px"><img src="'+q.kaAnsImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:170px;border-radius:6px"></div></div>';
+    }
+    if(mode === "KHA" || mode === "BOTH"){
+      if(q.khaImg) qImgs += '<div class="qa-stack-block"><b style="color:#0369a1;font-size:13px">খ প্রশ্ন</b><div style="margin-top:4px"><img src="'+q.khaImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:170px;border-radius:6px"></div></div>';
+      if(q.khaAnsImg) aImgs += '<div class="qa-stack-block"><b style="color:#0f766e;font-size:13px">খ উত্তর</b><div style="margin-top:4px"><img src="'+q.khaAnsImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:170px;border-radius:6px"></div></div>';
+    }
+    optsHtml =
+      qImgs +
+      '<div id="exCqAnsBox" class="cq-ans hidden"><b style="color:#0f766e">উত্তর স্ক্রিনশট:</b>' +
+      (aImgs || '<div style="font-size:12px;color:#64748b;margin-top:4px">উত্তর স্ক্রিনশট যুক্ত নেই</div>') +
+      '</div>'+
+      '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'+
+        '<button type="button" class="btn p" onclick="el(\'exCqAnsBox\').classList.remove(\'hidden\')">উত্তর দেখুন</button>'+
+        '<button type="button" class="btn g" onclick="markExamCq(true)">✔ সঠিক</button>'+
+        '<button type="button" class="btn r" onclick="markExamCq(false)">✖ ভুল</button>'+
+      '</div>';
+  } else {
+    optsHtml =
+      '<div id="exCqAnsBox" class="cq-ans hidden"><b>উত্তর:</b> '+esc(q.a || "লিখিত উত্তর নেই")+
+      (q.aImg ? '<div style="margin-top:6px"><img src="'+q.aImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:160px;border-radius:6px"></div>' : '')+
+      '</div>'+
+      '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'+
+        '<button type="button" class="btn p" onclick="el(\'exCqAnsBox\').classList.remove(\'hidden\')">উত্তর দেখুন</button>'+
+        '<button type="button" class="btn g" onclick="markExamCq(true)">✔ সঠিক</button>'+
+        '<button type="button" class="btn r" onclick="markExamCq(false)">✖ ভুল</button>'+
+      '</div>';
+  }
+
+  area.innerHTML =
+    '<div class="card">'+
+      '<div class="card-top"><b>প্রশ্ন '+(idx+1)+' / '+qList.length+'</b><span id="exTimerLbl" style="font-family:monospace;font-weight:bold;color:#1d4ed8">'+fmtTime(sec)+'</span></div>'+
+      '<div style="margin-top:6px;font-weight:bold">'+esc(q.q)+'</div>'+
+      (q.img ? '<div style="margin-top:6px"><img src="'+q.img+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:170px;border-radius:6px"></div>' : '')+
+      (q.qImg ? '<div style="margin-top:6px"><img src="'+q.qImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:170px;border-radius:6px"></div>' : '')+
+      optsHtml+
+    '</div>';
+}
+
+function answerExamMcq(choice){
+  var q = qList[idx];
+  done += 1;
+  var isOk = choice === q.ans;
+  ["A","B","C","D"].forEach(function(k){
+    var b = el("exOpt_" + k);
+    if(!b) return;
+    b.disabled = true;
+    if(k === q.ans) b.classList.add("ok");
+    else if(k === choice) b.classList.add("no");
+  });
+  if(isOk){ rightC += 1; }
+  else { wrongC += 1; wrongItems.push(q); }
+  setTimeout(function(){ idx += 1; renderExamStep(); }, 650);
+}
+
+function markExamCq(isOk){
+  var q = qList[idx];
+  done += 1;
+  if(isOk){ rightC += 1; }
+  else { wrongC += 1; wrongItems.push(q); }
+  idx += 1;
+  renderExamStep();
+}
+
+function finishExam(){
+  clearInterval(tm);
+  var total = Math.max(1, qList.length);
+  var pct = Math.round((rightC / total) * 100);
+  drawCircle(pct, rightC, wrongC);
+  st.unshift({ pct: pct, r: rightC, w: wrongC, date: new Date().toISOString() });
+  saveList(RK, st);
+
+  var wrongHtml = wrongItems.length
+    ? '<div style="margin-top:10px"><b>ভুল প্রশ্নগুলো:</b>' + wrongItems.map(function(w){ return renderQuestionCardHtml(w, false); }).join("") + '</div>'
+    : '<div style="color:#15803d;font-weight:bold;margin-top:8px">দারুণ! কোনো ভুল হয়নি।</div>';
+
+  el("exArea").innerHTML =
+    '<div class="card">'+
+      '<b style="font-size:16px">পরীক্ষা সম্পন্ন!</b>'+
+      '<div style="margin-top:6px">সঠিক: <b>'+rightC+'</b> | ভুল: <b>'+wrongC+'</b> | স্কোর: <b>'+pct+'%</b></div>'+
+      wrongHtml+
+    '</div>';
+}
+
+function loadMtC(){
+  var pSel = el("mtP"), cSel = el("mtC");
+  if(!pSel || !cSel) return;
+  var pVal = pSel.value;
+  var chaps = [];
+  db.forEach(function(q){
+    if(q.p === pVal && q.c && chaps.indexOf(q.c) === -1) chaps.push(q.c);
+  });
+  cSel.innerHTML = '<option value="ALL">সব অধ্যায়</option>' +
+    chaps.map(function(c){ return '<option value="'+esc(c)+'">'+esc(c)+'</option>'; }).join("");
+}
+
+function shuffleArr(arr){
+  var copy = arr.slice();
+  for(var i = copy.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+  }
+  return copy;
+}
+
+function initSpecialModelTest(){
+  var pVal = (el("mtP") && el("mtP").value) || P[0][0];
+  var cVal = (el("mtC") && el("mtC").value) || "ALL";
+  var pool = db.filter(function(q){
+    return q.p === pVal && (q.t === "MCQ" || q.t === "CQ") && (cVal === "ALL" || q.c === cVal);
+  });
+  if(!pool.length){
+    el("mtQuestionsContainer").innerHTML = '<div class="card" style="color:#b91c1c;font-weight:bold">এই পত্র/অধ্যায়ে MCQ বা CQ প্রশ্ন নেই।</div>';
+    return;
+  }
+  mtQuestions = shuffleArr(pool);
+  mtPreselectedAns = {};
+  mtCheckedParts = {};
+  renderModelTestUI();
+}
+
+function reshuffleModelTest(){
+  if(!mtQuestions.length) return initSpecialModelTest();
+  mtQuestions = shuffleArr(mtQuestions);
+  renderModelTestUI();
+}
+
+function pickMtOption(qId, optKey){
+  mtPreselectedAns[qId] = optKey;
+  renderModelTestUI();
+}
+
+function toggleMtPartCheck(qId, partKey){
+  if(!mtCheckedParts[qId]) mtCheckedParts[qId] = {};
+  mtCheckedParts[qId][partKey] = !mtCheckedParts[qId][partKey];
+  renderModelTestUI();
+}
+
+function renderModelTestUI(){
+  var box = el("mtQuestionsContainer");
+  var chkBox = el("mtVerifyChecklist");
+  if(!box) return;
+  if(!mtQuestions.length){
+    box.innerHTML = '<div class="card" style="color:#64748b;text-align:center">"উল্টাপাল্টা মডেল টেস্ট তৈরি করুন" বোতামে চাপ দিন।</div>';
+    if(chkBox) chkBox.innerHTML = "";
+    return;
+  }
+
+  box.innerHTML = mtQuestions.map(function(q, i){
+    var isMcq = q.t === "MCQ";
+    var body = '<div style="font-weight:bold;margin-top:4px">' + (i+1) + '. ' + esc(q.q) + '</div>';
+    if(q.img) body += '<div style="margin-top:6px"><img src="'+q.img+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:150px;border-radius:6px"></div>';
+    if(q.qImg) body += '<div style="margin-top:6px"><img src="'+q.qImg+'" class="zoom-img-clickable" onclick="openZoomViewer(this.src)" style="max-width:100%;max-height:150px;border-radius:6px"></div>';
+
+    if(isMcq && q.o){
+      var picked = mtPreselectedAns[q.id];
+      body += '<div class="mt-opts-grid">' + ["A","B","C","D"].map(function(k){
+        var cls = "mt-opt-btn" + (picked === k ? " sel" : "");
+        return '<button type="button" class="'+cls+'" onclick="pickMtOption(\''+esc(q.id)+'\',\''+k+'\')">'+BN[k]+'. '+esc(q.o[k])+'</button>';
+      }).join("") + '</div>';
+    } else {
+      body += '<div style="font-size:12px;color:#5b21b6;margin-top:4px;font-weight:bold">CQ (উত্তর কাগজে/স্ক্রিনশটে লিখুন)</div>';
+    }
+    return '<div class="card"><span class="badge '+(isMcq?'b-mcq':'b-cq')+'">'+(isMcq?'MCQ':'CQ')+'</span>'+body+'</div>';
+  }).join("");
+
+  if(chkBox){
+    chkBox.innerHTML = '<div style="font-size:13px;font-weight:bold;margin-top:8px">সঠিক উত্তরগুলো টিক দিন:</div>' +
+      mtQuestions.map(function(q, i){
+        var checked = !!(mtCheckedParts[q.id] && mtCheckedParts[q.id].ok);
+        return '<label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0;cursor:pointer">'+
+          '<input type="checkbox" style="width:auto;margin:0" '+(checked?'checked':'')+' onchange="toggleMtPartCheck(\''+esc(q.id)+'\',\'ok\')">'+
+          '<span>#'+(i+1)+' ('+esc(q.t)+') সঠিক হয়েছে</span>'+
+        '</label>';
+      }).join("");
+  }
+}
+
+function handleMtAnswerSs(inp){
+  var f = inp && inp.files && inp.files[0];
+  if(!f) return;
+  readCompactImage(f, function(dataUrl){
+    if(!dataUrl) return;
+    mtAnswerSsData = dataUrl;
+    saveDraftImages();
+    syncMtAnsSsView();
+  });
+}
+function clearMtAnswerSs(){
+  mtAnswerSsData = "";
+  saveDraftImages();
+  syncMtAnsSsView();
+}
+function syncMtAnsSsView(){
+  var box = el("mtAnsSsPreviewBox"), img = el("mtAnsSsImg");
+  if(!box || !img) return;
+  if(mtAnswerSsData){ img.src = mtAnswerSsData; box.classList.remove("hidden"); }
+  else { img.src = ""; box.classList.add("hidden"); }
+}
+
+function calculateAndSpeakModelScore(){
+  var total = mtQuestions.length;
+  if(!total) return alert("আগে মডেল টেস্ট তৈরি করুন।");
+  var earned = 0, wrongCount = 0;
+  mtQuestions.forEach(function(q){
+    var manualOk = !!(mtCheckedParts[q.id] && mtCheckedParts[q.id].ok);
+    var autoMcqOk = (q.t === "MCQ" && mtPreselectedAns[q.id] && mtPreselectedAns[q.id] === q.ans);
+    if(manualOk || autoMcqOk) earned += 1;
+    else wrongCount += 1;
+  });
+  lastMtEvaluation = { earned: earned, total: total, wrongCount: wrongCount };
+  var pct = Math.round((earned / total) * 100);
+  var resBox = el("mtScoreResultBox");
+  if(resBox){
+    resBox.classList.remove("hidden");
+    resBox.innerHTML =
+      '<div style="font-size:16px;font-weight:bold">মডেল টেস্ট ফলাফল: ' + toBanglaDigits(earned) + ' / ' + toBanglaDigits(total) + ' (' + toBanglaDigits(pct) + '%)</div>'+
+      '<div style="font-size:13px;margin-top:4px;color:#fca5a5">ভুল/অসম্পন্ন: ' + toBanglaDigits(wrongCount) + 'টি</div>';
+  }
+  drawCircle(pct, earned, wrongCount);
+  speakSelectedVoice("মডেল টেস্টে তুমি " + toBanglaDigits(total) + "টির মধ্যে " + toBanglaDigits(earned) + "টি সঠিক করেছো। শতকরা হার " + toBanglaDigits(pct) + " শতাংশ।");
+}
+
+function speakRoastToneOnly(){
+  var w = lastMtEvaluation.wrongCount || 0;
+  var msg = w > 0
+    ? "এইভাবে ভুল করলে চলবে? " + toBanglaDigits(w) + "টা ভুল হয়েছে, আরেকটু মনোযোগ দিয়ে পড়ো!"
+    : "বাহ, বেশ ভালো করেছো! এবার গতি আরও বাড়িয়ে পরের সেট ধরো।";
+  speakSelectedVoice(msg, 1.05, selectedVoiceGender === "MALE" ? 0.65 : 1.38);
+}
+
+(function bindEventsAndInit(){
+  var cv = el("cropCanvas");
+  if(cv){
+    cv.addEventListener("mousedown", onCropDown);
+    window.addEventListener("mousemove", onCropMove);
+    window.addEventListener("mouseup", onCropUp);
+    cv.addEventListener("touchstart", onCropDown, { passive: false });
+    window.addEventListener("touchmove", onCropMove, { passive: false });
+    window.addEventListener("touchend", onCropUp, { passive: false });
+  }
+  var zImg = el("zoomTargetImg");
+  if(zImg){
+    zImg.addEventListener("mousedown", onZoomDown);
+    window.addEventListener("mousemove", onZoomMove);
+    window.addEventListener("mouseup", onZoomUp);
+    zImg.addEventListener("touchstart", onZoomDown, { passive: false });
+    window.addEventListener("touchmove", onZoomMove, { passive: false });
+    window.addEventListener("touchend", onZoomUp, { passive: false });
+  }
+  window.addEventListener("resize", function(){
+    if(el("cropModal") && !el("cropModal").classList.contains("hidden")) setupCropCanvas();
+  });
+
+  if("speechSynthesis" in window){
+    try{ window.speechSynthesis.getVoices(); }catch(e){}
+  }
+  initStudyClock();
+  syncMtCustomTime();
+  drawCircle();
+  drawP();
+  syncLockedImgView();
+  syncCqImgViews();
+  syncSubKaKhaViews();
+  syncRevDraftView();
+  syncMtAnsSsView();
+  syncHideHubState();
+  hydrateFromIndexedDB();
+})();
+</script>
+</body>
+</html>
